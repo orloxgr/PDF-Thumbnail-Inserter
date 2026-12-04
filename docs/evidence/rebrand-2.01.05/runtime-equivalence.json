@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "baseline": "v2.01.04",
+  "runtime_files_compared": 24,
+  "allowed_changes": [
+    "Display name",
+    "Text domain and catalogue filenames",
+    "Version"
+  ],
+  "business_logic_changes": false,
+  "files": [
+    "blocks/pdf-thumbnail/block.json",
+    "blocks/pdf-thumbnail/index.js",
+    "includes/class-admin.php",
+    "includes/class-assets.php",
+    "includes/class-blocks.php",
+    "includes/class-cards.php",
+    "includes/class-discovery.php",
+    "includes/class-elementor.php",
+    "includes/class-featured-images.php",
+    "includes/class-file-resolver.php",
+    "includes/class-html.php",
+    "includes/class-listing-filters.php",
+    "includes/class-maintenance.php",
+    "includes/class-media.php",
+    "includes/class-plugin.php",
+    "includes/class-preview-generation.php",
+    "includes/class-preview-storage.php",
+    "includes/class-previews.php",
+    "includes/class-reference-lookup.php",
+    "includes/class-runtime-state.php",
+    "includes/class-settings.php",
+    "includes/class-translations.php",
+    "includes/class-viewer.php",
+    "pdf-thumbnail-inserter.php"
+  ]
+}

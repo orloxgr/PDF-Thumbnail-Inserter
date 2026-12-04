@@ -65,7 +65,7 @@ try {
         $thumbnail = $plugin->resolve_first_pdf_for_post( $post_id, 'thumbnail', false );
         ep_assert( false !== strpos( ep_render( 'cards', 'posts', array( 'cards_thumbnail_size_size' => 'thumbnail' ) ), esc_url( $thumbnail['preview_url'] ) ), 'The configured Elementor image size selects the corresponding existing PDF preview' );
         $image_path = $uploads['path'] . '/pti-elementor-image-' . bin2hex( random_bytes( 5 ) ) . '.png';
-        copy( WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/assets/images/pdf-placeholder.png', $image_path ); $paths[] = $image_path;
+        copy( PDF_THUMBNAIL_INSERTER_PATH . 'assets/images/pdf-placeholder.png', $image_path ); $paths[] = $image_path;
         $image_id = wp_insert_attachment( array( 'post_title' => 'Original featured image', 'post_mime_type' => 'image/png', 'post_status' => 'inherit' ), $image_path ); $ids[] = $image_id;
         wp_update_attachment_metadata( $image_id, wp_generate_attachment_metadata( $image_id, $image_path ) );
         set_post_thumbnail( $post_id, $image_id );

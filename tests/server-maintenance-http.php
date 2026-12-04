@@ -58,7 +58,7 @@ $ajax = function ( $identity, $action, $fields = array(), $image_name = null, $i
         $multipart = '';
         foreach ( $body as $name => $value ) $multipart .= '--' . $boundary . "\r\nContent-Disposition: form-data; name=\"" . $name . "\"\r\n\r\n" . $value . "\r\n";
         $multipart .= '--' . $boundary . "\r\nContent-Disposition: form-data; name=\"" . $image_field . "\"; filename=\"" . $image_name . "\"\r\nContent-Type: image/png\r\n\r\n"
-            . file_get_contents( WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/assets/images/pdf-placeholder.png' ) . "\r\n--" . $boundary . "--\r\n";
+            . file_get_contents( PDF_THUMBNAIL_INSERTER_PATH . 'assets/images/pdf-placeholder.png' ) . "\r\n--" . $boundary . "--\r\n";
         $body = $multipart;
         $headers['Content-Type'] = 'multipart/form-data; boundary=' . $boundary;
     }

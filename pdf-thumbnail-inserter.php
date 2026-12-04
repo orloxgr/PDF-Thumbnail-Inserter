@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name:       PDF Thumbnail Inserter
+ * Plugin Name:       Svedgfosa PDF Thumbnail Inserter & Featured Images
  * Plugin URI:        https://github.com/orloxgr/PDF-Thumbnail-Inserter
  * Description:       Generates and reuses PDF thumbnails, provides a shortcode and Gutenberg block, and adds editor helpers for inserting PDF thumbnail cards.
- * Version:           2.01.04
+ * Version:           2.01.05
  * Author:            Byron Iniotakis
  * Author URI:        https://github.com/orloxgr
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       pdf-thumbnail-inserter
+ * Text Domain:       svedgfosa-pdf-thumbnail-inserter
  * Requires at least: 6.0
  * Requires PHP:      7.4
  */

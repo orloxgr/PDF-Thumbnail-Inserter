@@ -27,14 +27,14 @@ final class PDF_Thumbnail_Inserter_Maintenance {
 
         public function handle_regenerate_missing_previews() {
             if ( ! current_user_can( 'manage_options' ) ) {
-                wp_die( esc_html__( 'Insufficient permissions.', 'pdf-thumbnail-inserter' ), '', array( 'response' => 403 ) );
+                wp_die( esc_html__( 'Insufficient permissions.', 'svedgfosa-pdf-thumbnail-inserter' ), '', array( 'response' => 403 ) );
             }
 
             check_admin_referer( PDF_Thumbnail_Inserter::ADMIN_ACTION_REGENERATE_MISSING );
 
             $ajax = isset( $_POST['pti_ajax'] ) && is_scalar( $_POST['pti_ajax'] ) && '1' === sanitize_key( wp_unslash( $_POST['pti_ajax'] ) );
             if ( isset( $_POST['job_id'] ) && ! is_scalar( $_POST['job_id'] ) ) {
-                $result = new WP_Error( 'invalid_job', __( 'Invalid maintenance job.', 'pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
+                $result = new WP_Error( 'invalid_job', __( 'Invalid maintenance job.', 'svedgfosa-pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
             } else {
                 $job_id = isset( $_POST['job_id'] ) ? sanitize_text_field( wp_unslash( $_POST['job_id'] ) ) : '';
                 $result = $this->run_server_maintenance_batch( $job_id );
@@ -108,7 +108,7 @@ final class PDF_Thumbnail_Inserter_Maintenance {
 
         public function run_server_maintenance_batch( $job_id ) {
             if ( ! current_user_can( 'manage_options' ) ) {
-                return new WP_Error( 'maintenance_forbidden', __( 'Insufficient permissions.', 'pdf-thumbnail-inserter' ), array( 'status' => 403 ) );
+                return new WP_Error( 'maintenance_forbidden', __( 'Insufficient permissions.', 'svedgfosa-pdf-thumbnail-inserter' ), array( 'status' => 403 ) );
             }
             $capability = $this->admin->get_pdf_preview_generation_status();
             if ( ! $capability['available'] ) {
@@ -116,7 +116,7 @@ final class PDF_Thumbnail_Inserter_Maintenance {
             }
             $uploads = wp_upload_dir();
             if ( ! empty( $uploads['error'] ) ) {
-                return new WP_Error( 'maintenance_uploads', __( 'The uploads directory is unavailable.', 'pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'maintenance_uploads', __( 'The uploads directory is unavailable.', 'svedgfosa-pdf-thumbnail-inserter' ) );
             }
             $user_id = get_current_user_id();
             return $this->preview_storage->with_preview_file_lock(
@@ -135,7 +135,7 @@ final class PDF_Thumbnail_Inserter_Maintenance {
                     'report' => array( 'wordpress_generated' => 0, 'plugin_generated' => 0, 'already_present' => 0, 'failed' => 0, 'errors' => array() ),
                 );
             } elseif ( ! is_array( $job ) || empty( $job['id'] ) || ! hash_equals( $job['id'], $job_id ) ) {
-                return new WP_Error( 'expired_job', __( 'This maintenance job expired or was replaced. Start a new job.', 'pdf-thumbnail-inserter' ), array( 'status' => 409 ) );
+                return new WP_Error( 'expired_job', __( 'This maintenance job expired or was replaced. Start a new job.', 'svedgfosa-pdf-thumbnail-inserter' ), array( 'status' => 409 ) );
             }
             $processed = 0;
             $attempts = 0;
@@ -177,7 +177,7 @@ final class PDF_Thumbnail_Inserter_Maintenance {
                             } elseif ( in_array( $after['preview_source'], array( 'plugin', 'standalone' ), true ) ) {
                                 $job['report']['plugin_generated']++;
                             } else {
-                                $error = __( 'No usable preview was generated.', 'pdf-thumbnail-inserter' );
+                                $error = __( 'No usable preview was generated.', 'svedgfosa-pdf-thumbnail-inserter' );
                             }
                         }
                     } catch ( \Throwable $exception ) {
@@ -195,7 +195,7 @@ final class PDF_Thumbnail_Inserter_Maintenance {
                     $processed++;
                     // Persist after each PDF: an interrupted request resumes without starting over.
                     if ( ! $this->store_server_maintenance_job( $user_id, $job ) ) {
-                        return new WP_Error( 'maintenance_store_failed', __( 'Could not save maintenance progress. Please try again.', 'pdf-thumbnail-inserter' ) );
+                        return new WP_Error( 'maintenance_store_failed', __( 'Could not save maintenance progress. Please try again.', 'svedgfosa-pdf-thumbnail-inserter' ) );
                     }
                     // A soft time budget is checked between PDFs; a single decoder uses the server's own limits.
                     if ( $attempts >= PDF_Thumbnail_Inserter::SERVER_RENDER_LIMIT || microtime( true ) - $started >= 5 ) {
@@ -204,7 +204,7 @@ final class PDF_Thumbnail_Inserter_Maintenance {
                 }
                 $job['complete'] = ! $retry_after && ! $more && ( ! $ids || $job['cursor'] >= end( $ids ) );
                 if ( ! $this->store_server_maintenance_job( $user_id, $job ) ) {
-                    return new WP_Error( 'maintenance_store_failed', __( 'Could not save maintenance progress. Please try again.', 'pdf-thumbnail-inserter' ) );
+                    return new WP_Error( 'maintenance_store_failed', __( 'Could not save maintenance progress. Please try again.', 'svedgfosa-pdf-thumbnail-inserter' ) );
                 }
             }
             return array( 'job_id' => $job['id'], 'complete' => $job['complete'], 'report' => $job['report'], 'batch_processed' => $processed, 'batch_attempts' => $attempts, 'retry_after' => $retry_after );

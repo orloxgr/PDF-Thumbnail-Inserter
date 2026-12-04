@@ -37,20 +37,20 @@ final class PDF_Thumbnail_Inserter_Media {
             check_ajax_referer( PDF_Thumbnail_Inserter::NONCE_ACTION, 'nonce' );
 
             if ( ! current_user_can( 'upload_files' ) ) {
-                wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'pdf-thumbnail-inserter' ) ), 403 );
+                wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'svedgfosa-pdf-thumbnail-inserter' ) ), 403 );
             }
 
             $attachment_id = isset( $_POST['attachment_id'] ) && is_scalar( $_POST['attachment_id'] ) ? absint( wp_unslash( $_POST['attachment_id'] ) ) : 0;
             if ( ! $attachment_id ) {
-                wp_send_json_error( array( 'message' => __( 'Invalid attachment ID.', 'pdf-thumbnail-inserter' ) ), 400 );
+                wp_send_json_error( array( 'message' => __( 'Invalid attachment ID.', 'svedgfosa-pdf-thumbnail-inserter' ) ), 400 );
             }
 
             if ( ! current_user_can( 'edit_post', $attachment_id ) ) {
-                wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'pdf-thumbnail-inserter' ) ), 403 );
+                wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'svedgfosa-pdf-thumbnail-inserter' ) ), 403 );
             }
 
             if ( 'application/pdf' !== get_post_mime_type( $attachment_id ) ) {
-                wp_send_json_error( array( 'message' => __( 'Selected file is not a PDF.', 'pdf-thumbnail-inserter' ) ), 400 );
+                wp_send_json_error( array( 'message' => __( 'Selected file is not a PDF.', 'svedgfosa-pdf-thumbnail-inserter' ) ), 400 );
             }
 
             $preview_data = $this->previews->get_pdf_preview_data( $attachment_id, 'medium' );
@@ -71,7 +71,7 @@ final class PDF_Thumbnail_Inserter_Media {
             check_ajax_referer( PDF_Thumbnail_Inserter::NONCE_ACTION, 'nonce' );
 
             if ( ! current_user_can( 'manage_options' ) ) {
-                wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'pdf-thumbnail-inserter' ) ), 403 );
+                wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'svedgfosa-pdf-thumbnail-inserter' ) ), 403 );
             }
 
             // The browser opts into bounded discovery; keep the legacy unpaged response available.
@@ -145,11 +145,11 @@ final class PDF_Thumbnail_Inserter_Media {
 
             $attachment_id = isset( $_POST['attachment_id'] ) && is_scalar( $_POST['attachment_id'] ) ? absint( wp_unslash( $_POST['attachment_id'] ) ) : 0;
             if ( ! $attachment_id ) {
-                wp_send_json_error( array( 'message' => __( 'Invalid attachment ID.', 'pdf-thumbnail-inserter' ) ), 400 );
+                wp_send_json_error( array( 'message' => __( 'Invalid attachment ID.', 'svedgfosa-pdf-thumbnail-inserter' ) ), 400 );
             }
 
             if ( ! $this->can_save_browser_preview( $attachment_id, ! empty( $_POST['automatic'] ) ) ) {
-                wp_send_json_error( array( 'message' => __( 'Insufficient permissions or automatic browser previews are disabled.', 'pdf-thumbnail-inserter' ) ), 403 );
+                wp_send_json_error( array( 'message' => __( 'Insufficient permissions or automatic browser previews are disabled.', 'svedgfosa-pdf-thumbnail-inserter' ) ), 403 );
             }
 
             $file_data = $this->file_resolver->get_valid_local_pdf_attachment_file( $attachment_id );
@@ -161,7 +161,7 @@ final class PDF_Thumbnail_Inserter_Media {
             if ( ! isset( $_FILES['preview']['name'], $_FILES['preview']['tmp_name'], $_FILES['preview']['type'], $_FILES['preview']['error'], $_FILES['preview']['size'] )
                 || ! is_string( $_FILES['preview']['name'] ) || ! is_string( $_FILES['preview']['tmp_name'] )
                 || ! is_string( $_FILES['preview']['type'] ) || ! is_scalar( $_FILES['preview']['error'] ) || ! is_scalar( $_FILES['preview']['size'] ) ) {
-                wp_send_json_error( array( 'message' => __( 'Invalid preview image upload.', 'pdf-thumbnail-inserter' ) ), 400 );
+                wp_send_json_error( array( 'message' => __( 'Invalid preview image upload.', 'svedgfosa-pdf-thumbnail-inserter' ) ), 400 );
             }
             $uploaded_file = array(
                 'name' => sanitize_file_name( $_FILES['preview']['name'] ),
@@ -199,23 +199,23 @@ final class PDF_Thumbnail_Inserter_Media {
             }
 
             if ( ! is_array( $uploaded_file ) ) {
-                return new WP_Error( 'browser_preview_failed', __( 'Missing preview image upload.', 'pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
+                return new WP_Error( 'browser_preview_failed', __( 'Missing preview image upload.', 'svedgfosa-pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
             }
 
             foreach ( array( 'name', 'tmp_name', 'type', 'error', 'size' ) as $field ) {
                 if ( ! isset( $uploaded_file[ $field ] ) || ! is_scalar( $uploaded_file[ $field ] ) ) {
-                    return new WP_Error( 'browser_preview_failed', __( 'Invalid preview image upload.', 'pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
+                    return new WP_Error( 'browser_preview_failed', __( 'Invalid preview image upload.', 'svedgfosa-pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
                 }
             }
 
             $upload_error = absint( $uploaded_file['error'] );
             if ( UPLOAD_ERR_OK !== $upload_error ) {
-                return new WP_Error( 'browser_preview_failed', __( 'Preview image upload failed.', 'pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
+                return new WP_Error( 'browser_preview_failed', __( 'Preview image upload failed.', 'svedgfosa-pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
             }
 
             $uploaded_size = absint( $uploaded_file['size'] );
             if ( ! $uploaded_size || $uploaded_size > 8 * MB_IN_BYTES ) {
-                return new WP_Error( 'browser_preview_failed', __( 'Preview image upload is too large or empty.', 'pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
+                return new WP_Error( 'browser_preview_failed', __( 'Preview image upload is too large or empty.', 'svedgfosa-pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
             }
 
             $uploaded_name = sanitize_file_name( (string) $uploaded_file['name'] );
@@ -235,13 +235,13 @@ final class PDF_Thumbnail_Inserter_Media {
             );
 
             if ( empty( $filetype['type'] ) || ! in_array( $filetype['type'], array( 'image/jpeg', 'image/png' ), true ) ) {
-                return new WP_Error( 'browser_preview_failed', __( 'Preview upload must be a JPEG or PNG image.', 'pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
+                return new WP_Error( 'browser_preview_failed', __( 'Preview upload must be a JPEG or PNG image.', 'svedgfosa-pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
             }
 
             // Compressed upload size alone does not bound image decoding memory.
             $dimensions = wp_getimagesize( $uploaded_file['tmp_name'] );
             if ( ! $dimensions || $dimensions[0] < 1 || $dimensions[1] < 1 || $dimensions[0] > 4096 || $dimensions[1] > 4096 ) {
-                return new WP_Error( 'browser_preview_failed', __( 'Preview image dimensions must be between 1 and 4096 pixels.', 'pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
+                return new WP_Error( 'browser_preview_failed', __( 'Preview image dimensions must be between 1 and 4096 pixels.', 'svedgfosa-pdf-thumbnail-inserter' ), array( 'status' => 400 ) );
             }
 
             require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -257,7 +257,7 @@ final class PDF_Thumbnail_Inserter_Media {
             );
 
             if ( ! empty( $upload['error'] ) || empty( $upload['file'] ) || empty( $upload['type'] ) ) {
-                $message = ! empty( $upload['error'] ) ? $upload['error'] : __( 'WordPress could not store the preview image.', 'pdf-thumbnail-inserter' );
+                $message = ! empty( $upload['error'] ) ? $upload['error'] : __( 'WordPress could not store the preview image.', 'svedgfosa-pdf-thumbnail-inserter' );
                 return new WP_Error( 'browser_preview_failed', sanitize_text_field( $message ), array( 'status' => 500 ) );
             }
 
@@ -303,24 +303,24 @@ final class PDF_Thumbnail_Inserter_Media {
             $preview_data = $this->previews->get_pdf_preview_data( $post->ID, 'medium' );
             $status = $preview_data['preview_source'];
             $status_label = array(
-                'wordpress'   => __( 'WordPress preview', 'pdf-thumbnail-inserter' ),
-                'plugin'      => __( 'Plugin-generated preview', 'pdf-thumbnail-inserter' ),
-                'standalone'  => __( 'Plugin-generated preview', 'pdf-thumbnail-inserter' ),
-                'placeholder' => __( 'Placeholder only', 'pdf-thumbnail-inserter' ),
+                'wordpress'   => __( 'WordPress preview', 'svedgfosa-pdf-thumbnail-inserter' ),
+                'plugin'      => __( 'Plugin-generated preview', 'svedgfosa-pdf-thumbnail-inserter' ),
+                'standalone'  => __( 'Plugin-generated preview', 'svedgfosa-pdf-thumbnail-inserter' ),
+                'placeholder' => __( 'Placeholder only', 'svedgfosa-pdf-thumbnail-inserter' ),
             );
 
             $form_fields['pdf_thumbnail_shortcode'] = array(
-                'label' => __( 'PDF thumbnail shortcode', 'pdf-thumbnail-inserter' ),
+                'label' => __( 'PDF thumbnail shortcode', 'svedgfosa-pdf-thumbnail-inserter' ),
                 'input' => 'html',
                 'html'  => '<input type="text" class="widefat code" readonly value="' . esc_attr( sprintf( '[pdf_thumbnail_inserter id="%d"]', $post->ID ) ) . '">',
-                'helps' => __( 'Copy and paste this shortcode into posts, pages, or widgets.', 'pdf-thumbnail-inserter' ),
+                'helps' => __( 'Copy and paste this shortcode into posts, pages, or widgets.', 'svedgfosa-pdf-thumbnail-inserter' ),
             );
 
             $form_fields['pdf_thumbnail_preview_status'] = array(
-                'label' => __( 'Preview status', 'pdf-thumbnail-inserter' ),
+                'label' => __( 'Preview status', 'svedgfosa-pdf-thumbnail-inserter' ),
                 'input' => 'html',
                 'html'  => '<span>' . esc_html( isset( $status_label[ $status ] ) ? $status_label[ $status ] : $status ) . '</span>',
-                'helps' => __( 'This shows whether the preview comes from WordPress, the plugin, or the placeholder image.', 'pdf-thumbnail-inserter' ),
+                'helps' => __( 'This shows whether the preview comes from WordPress, the plugin, or the placeholder image.', 'svedgfosa-pdf-thumbnail-inserter' ),
             );
 
             return $form_fields;

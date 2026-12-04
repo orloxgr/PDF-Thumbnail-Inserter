@@ -5,25 +5,33 @@ Run from any directory: python scripts/package.py
 """
 from pathlib import Path
 import hashlib
+import json
 import re
 import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SLUG = "pdf-thumbnail-inserter"
+SLUG = "svedgfosa-pdf-thumbnail-inserter"
+ENTRYPOINT = "pdf-thumbnail-inserter.php"
 
 
 def build():
-    source = (ROOT / f"{SLUG}.php").read_text(encoding="utf-8")
+    source = (ROOT / ENTRYPOINT).read_text(encoding="utf-8")
     version = re.search(r"\* Version:\s+(\d+\.\d+\.\d+)", source).group(1)
     coordinator = (ROOT / "includes/class-plugin.php").read_text(encoding="utf-8")
     assert f"const VERSION = '{version}';" in coordinator, "PHP version mismatch"
     readme = (ROOT / "readme.txt").read_text(encoding="utf-8")
     assert re.search(rf"^Stable tag:\s*{re.escape(version)}$", readme, re.M), "Stable tag mismatch"
+    plugin_name = re.search(r"\* Plugin Name:\s+(.+)", source).group(1).strip()
+    assert readme.splitlines()[0] == f"=== {plugin_name} ===", "Plugin/readme name mismatch"
+    assert re.search(rf"\* Text Domain:\s+{re.escape(SLUG)}$", source, re.M), "Text domain/slug mismatch"
+    block = json.loads((ROOT / "blocks/pdf-thumbnail/block.json").read_text(encoding="utf-8"))
+    assert block["textdomain"] == SLUG, "Block text domain mismatch"
+    assert block["name"] == "pdf-thumbnail-inserter/pdf-thumbnail", "Stored block identity changed"
     tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "includes", "assets", "blocks"], cwd=ROOT)
     changelog = (ROOT / "changelog.txt").read_text(encoding="utf-8")
     assert re.search(rf"^### {re.escape(version)}$", changelog, re.M), "Changelog version mismatch"
-    files = sorted(["LICENSE", "readme.txt", "development.txt", "changelog.txt", f"{SLUG}.php"] + tracked.decode("utf-8").strip("\0").split("\0"))
+    files = sorted(["LICENSE", "readme.txt", "development.txt", "changelog.txt", ENTRYPOINT] + tracked.decode("utf-8").strip("\0").split("\0"))
     assert len(files) == len(set(files)), "Duplicate archive entries"
     runtime_php = {file.relative_to(ROOT).as_posix() for file in (ROOT / "includes").rglob("*.php")}
     assert runtime_php <= set(files), "Stage every runtime PHP include before packaging"

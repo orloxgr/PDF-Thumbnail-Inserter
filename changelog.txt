@@ -1,4 +1,11 @@
-# PDF Thumbnail Inserter — Changelog
+# Svedgfosa PDF Thumbnail Inserter & Featured Images — Changelog
+
+### 2.01.05
+
+- Adopt the distinctive Svedgfosa name and distribution slug for the WordPress.org review.
+- Align PHP, block metadata, editor translations and catalogue paths with the new text domain.
+- Preserve saved block names, shortcodes, options, preview metadata and public PHP APIs.
+- Verify installation under the new folder and migration from the published 2.01.04 package.
 
 ### 2.01.04
 

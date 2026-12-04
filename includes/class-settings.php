@@ -15,7 +15,7 @@ final class PDF_Thumbnail_Inserter_Settings {
 
         public function get_defaults() {
             return array(
-                'button_text'       => __( 'Download PDF', 'pdf-thumbnail-inserter' ),
+                'button_text'       => __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter' ),
                 'thumbnail_width'   => '212px',
                 'title_color'       => '#333333',
                 'title_size'        => '14px',
@@ -34,7 +34,7 @@ final class PDF_Thumbnail_Inserter_Settings {
                 'use_first_pdf_preview_as_featured_image' => 0,
                 'use_default_document_cover'           => 0,
                 'auto_browser_preview_on_upload'       => 0,
-                'document_cover_label'                 => __( 'Έγγραφο', 'pdf-thumbnail-inserter' ),
+                'document_cover_label'                 => __( 'Έγγραφο', 'svedgfosa-pdf-thumbnail-inserter' ),
                 'listing_pages'                        => 'nea',
                 'default_columns_widescreen'           => 4,
                 'default_columns_desktop'              => 3,

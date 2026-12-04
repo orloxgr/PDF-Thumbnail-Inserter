@@ -8,39 +8,39 @@ final class PDF_Thumbnail_Inserter_FileResolver {
         public function get_valid_local_pdf_attachment_file( $attachment_id ) {
             $attachment_id = absint( $attachment_id );
             if ( ! $attachment_id || 'application/pdf' !== get_post_mime_type( $attachment_id ) ) {
-                return new WP_Error( 'invalid_pdf', __( 'Attachment is not a valid PDF.', 'pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'invalid_pdf', __( 'Attachment is not a valid PDF.', 'svedgfosa-pdf-thumbnail-inserter' ) );
             }
 
             $file_path = get_attached_file( $attachment_id, true );
             if ( ! $file_path || ! file_exists( $file_path ) ) {
-                return new WP_Error( 'missing_file', __( 'Original PDF file could not be found.', 'pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'missing_file', __( 'Original PDF file could not be found.', 'svedgfosa-pdf-thumbnail-inserter' ) );
             }
 
             $file_realpath = realpath( $file_path );
             if ( ! $file_realpath || ! is_file( $file_realpath ) || ! is_readable( $file_realpath ) ) {
-                return new WP_Error( 'unreadable_file', __( 'Original PDF file is not readable.', 'pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'unreadable_file', __( 'Original PDF file is not readable.', 'svedgfosa-pdf-thumbnail-inserter' ) );
             }
 
             if ( 'pdf' !== strtolower( pathinfo( $file_realpath, PATHINFO_EXTENSION ) ) ) {
-                return new WP_Error( 'invalid_extension', __( 'Attachment file is not a PDF.', 'pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'invalid_extension', __( 'Attachment file is not a PDF.', 'svedgfosa-pdf-thumbnail-inserter' ) );
             }
 
             $uploads = wp_get_upload_dir();
             $uploads_basedir = ! empty( $uploads['basedir'] ) ? realpath( $uploads['basedir'] ) : '';
             if ( ! $uploads_basedir ) {
-                return new WP_Error( 'uploads_missing', __( 'Uploads directory could not be resolved.', 'pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'uploads_missing', __( 'Uploads directory could not be resolved.', 'svedgfosa-pdf-thumbnail-inserter' ) );
             }
 
             $uploads_prefix = trailingslashit( wp_normalize_path( $uploads_basedir ) );
             $file_normalized = wp_normalize_path( $file_realpath );
             $inside_uploads = '\\' === DIRECTORY_SEPARATOR ? 0 === stripos( $file_normalized, $uploads_prefix ) : 0 === strpos( $file_normalized, $uploads_prefix );
             if ( ! $inside_uploads ) {
-                return new WP_Error( 'outside_uploads', __( 'PDF file is outside the uploads directory.', 'pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'outside_uploads', __( 'PDF file is outside the uploads directory.', 'svedgfosa-pdf-thumbnail-inserter' ) );
             }
 
             $file_url = wp_get_attachment_url( $attachment_id );
             if ( ! $file_url ) {
-                return new WP_Error( 'missing_url', __( 'PDF file URL could not be resolved.', 'pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'missing_url', __( 'PDF file URL could not be resolved.', 'svedgfosa-pdf-thumbnail-inserter' ) );
             }
 
             $title = get_the_title( $attachment_id );
@@ -48,7 +48,7 @@ final class PDF_Thumbnail_Inserter_FileResolver {
             return array(
                 'path'  => $file_realpath,
                 'url'   => $file_url,
-                'title' => $title ? $title : __( 'PDF File', 'pdf-thumbnail-inserter' ),
+                'title' => $title ? $title : __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter' ),
             );
         }
 

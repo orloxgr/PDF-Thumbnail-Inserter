@@ -1,4 +1,11 @@
-# PDF Thumbnail Inserter — current readiness
+# Svedgfosa PDF Thumbnail Inserter & Featured Images — current readiness
+
+## Version 2.01.05 — distinctive directory identity
+
+Adopt the owner-selected Svedgfosa name, distribution folder and text domain while retaining stored content, settings and public APIs. The exact renamed ZIP passes Plugin Check and annotation-free WPCS with **0 errors / 0 warnings**, native regressions and the real transition from the published 2.01.04 package. WordPress.org slug reservation/upload remain pending; this GitHub release does not constitute directory approval.
+
+- [Changes, executed checks, manual folder upgrade and limits](rebrand-2.01.05.md).
+- [Machine-readable report](rebrand-2.01.05.json), [Plugin Check](plugin-check-2.01.05.json), [manifest](release-manifest-2.01.05.json) and [evidence](evidence/rebrand-2.01.05/).
 
 ## WordPress 7.2-RC3 compatibility — 26 November 2026
 

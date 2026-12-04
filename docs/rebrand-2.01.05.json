@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "version": "2.01.05",
+  "name": "Svedgfosa PDF Thumbnail Inserter & Featured Images",
+  "slug": "svedgfosa-pdf-thumbnail-inserter",
+  "sha256": "d344d18256cd068265042125954c16f1fb0b9776524cae4ad5281e8413efbfc4",
+  "release_gate_checks": 53,
+  "plugin_check": {
+    "version": "2.2.0",
+    "errors": 0,
+    "warnings": 0,
+    "default_checks": 36,
+    "runtime_checks": 5
+  },
+  "wpcs_security": {
+    "errors": 0,
+    "warnings": 0,
+    "runtime_suppressions": 0,
+    "annotations_ignored": true
+  },
+  "native_assertions": 1116,
+  "native_security_assertions": 62,
+  "elementor_skin_assertions": 33,
+  "http_maintenance_assertions": 37,
+  "fresh_lifecycle_assertions": 59,
+  "published_2_01_04_folder_transition_assertions": 75,
+  "syntax_checks": 67,
+  "phpstan": {
+    "level": 5,
+    "findings": 0,
+    "negative_contract_probes": 7
+  },
+  "compatibility": "PHPCompatibilityWP 7.4-8.4: 0 errors / 0 warnings",
+  "environments": [
+    "WordPress 6.0 / PHP 7.4.27 / MariaDB 11.4.12, without and with Imagick/Ghostscript",
+    "WordPress 7.1.5 / PHP 8.2.30 / SQLite integration 3.1.3, without and with Imagick/Ghostscript",
+    "Elementor / Elementor Pro 4.4.1"
+  ],
+  "runtime_identity_equivalence": {
+    "status": "PASS",
+    "baseline": "v2.01.04",
+    "runtime_files_compared": 24,
+    "allowed_changes": [
+      "Display name",
+      "Text domain and catalogue filenames",
+      "Version"
+    ],
+    "business_logic_changes": false,
+    "files": [
+      "blocks/pdf-thumbnail/block.json",
+      "blocks/pdf-thumbnail/index.js",
+      "includes/class-admin.php",
+      "includes/class-assets.php",
+      "includes/class-blocks.php",
+      "includes/class-cards.php",
+      "includes/class-discovery.php",
+      "includes/class-elementor.php",
+      "includes/class-featured-images.php",
+      "includes/class-file-resolver.php",
+      "includes/class-html.php",
+      "includes/class-listing-filters.php",
+      "includes/class-maintenance.php",
+      "includes/class-media.php",
+      "includes/class-plugin.php",
+      "includes/class-preview-generation.php",
+      "includes/class-preview-storage.php",
+      "includes/class-previews.php",
+      "includes/class-reference-lookup.php",
+      "includes/class-runtime-state.php",
+      "includes/class-settings.php",
+      "includes/class-translations.php",
+      "includes/class-viewer.php",
+      "pdf-thumbnail-inserter.php"
+    ]
+  },
+  "wordpress_org_submission": false,
+  "limits": [
+    "No new browser visual session; the previously documented editor iframe limitation remains.",
+    "The previous WordPress 7.2-RC3 assessment applies to 2.01.04; it was not rerun for this rename. Tested up to remains 7.1.",
+    "PHP 7.4.27 and 8.2.30 were executed; the complete 7.4-8.4 range was checked statically.",
+    "The proposed WordPress.org slug must still be reserved by the review team. No WordPress.org upload or email was sent.",
+    "No production environment was modified."
+  ]
+}

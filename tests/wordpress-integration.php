@@ -25,7 +25,7 @@ function pti_assert( $condition, $message ) {
     $GLOBALS['pti_assertions'] = ( $GLOBALS['pti_assertions'] ?? 0 ) + 1;
 }
 
-$plugin_file = 'pdf-thumbnail-inserter/pdf-thumbnail-inserter.php';
+$plugin_file = 'svedgfosa-pdf-thumbnail-inserter/pdf-thumbnail-inserter.php';
 wp_set_current_user( 1 );
 if ( defined( 'PTI_TEST_INSTALL' ) && PTI_TEST_INSTALL ) {
     require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
@@ -104,7 +104,7 @@ pti_assert( $embed === $plugin->replace_pdf_file_block_preview( $embed, array( '
 
 // Real deletion hooks must not cross PDF ownership boundaries.
 $image_path = $uploads['path'] . '/pti-preview.png';
-copy( WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/assets/images/pdf-placeholder.png', $image_path );
+copy( PDF_THUMBNAIL_INSERTER_PATH . 'assets/images/pdf-placeholder.png', $image_path );
 $image_id = wp_insert_attachment( array( 'post_title' => 'Preview', 'post_mime_type' => 'image/png', 'post_status' => 'inherit', 'post_parent' => $pdf_id + 9999 ), $image_path );
 update_post_meta( $pdf_id, PDF_Thumbnail_Inserter::META_PREVIEW_ID, $image_id );
 update_post_meta( $image_id, PDF_Thumbnail_Inserter::META_PARENT_PDF, $pdf_id + 9999 );

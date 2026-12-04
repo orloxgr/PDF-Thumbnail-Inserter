@@ -199,7 +199,7 @@ final class PDF_Thumbnail_Inserter_Previews {
             }
 
             return array(
-                'title'          => $title ? $title : __( 'PDF File', 'pdf-thumbnail-inserter' ),
+                'title'          => $title ? $title : __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter' ),
                 'file_url'       => $file_url ? $file_url : '',
                 'attachment_url' => $attachment_url ? $attachment_url : '',
                 'thumbnail_url'  => esc_url_raw( $thumbnail_url ),

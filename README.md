@@ -1,8 +1,8 @@
-# PDF Thumbnail Inserter
+# Svedgfosa PDF Thumbnail Inserter & Featured Images
 
 ## Description
 
-PDF Thumbnail Inserter generates and reuses thumbnail previews for PDF attachments and lets you insert them with a shortcode, a Gutenberg block, or a Classic Editor media button.
+Svedgfosa PDF Thumbnail Inserter & Featured Images generates and reuses thumbnail previews for PDF attachments and lets you insert them with a shortcode, a Gutenberg block, or a Classic Editor media button.
 
 The plugin first reuses any preview WordPress already provides. On PDF upload, it attempts to generate a missing preview from the first page using Imagick. Administrators can generate previews for older PDFs through server maintenance or in the browser with the bundled PDF.js runtime. Generated upload/maintenance previews are stored for reuse. Normal frontend rendering reuses existing images or displays the configured cover/browser canvas fallback, so visiting a listing does not start a batch of server-side PDF conversions.
 

@@ -1,6 +1,6 @@
 # WordPress.org directory artwork
 
-![PDF Thumbnail Inserter icon](icon-256x256.png)
+![Svedgfosa PDF Thumbnail Inserter & Featured Images icon](icon-256x256.png)
 
 The selected icon represents a PDF and a preview of a text document. It was created with the built-in OpenAI image generation tool and selected by the project owner from three proposals. It uses generic document shapes and the format label PDF.
 

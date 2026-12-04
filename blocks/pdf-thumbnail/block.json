@@ -6,7 +6,7 @@
   "category": "media",
   "icon": "media-document",
   "description": "Display one or more PDF thumbnail cards in a responsive grid.",
-  "textdomain": "pdf-thumbnail-inserter",
+  "textdomain": "svedgfosa-pdf-thumbnail-inserter",
   "attributes": {
     "id": {
       "type": "number",

@@ -1,0 +1,1 @@
+PASS: 22 runtime PHP files; 0 suppressions; WPCS escaping, input validation/sanitization, nonce and alternative-function checks: 0 errors / 0 warnings (annotations ignored).

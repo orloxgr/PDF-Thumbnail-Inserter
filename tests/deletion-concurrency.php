@@ -64,11 +64,11 @@ function deletion_result( $worker ) {
 try {
     copy( __DIR__ . '/fixtures/one-page.pdf', $pdf_path );
     $pdf = wp_insert_attachment( array( 'post_title' => 'Concurrent deletion', 'post_mime_type' => 'application/pdf', 'post_status' => 'inherit' ), $pdf_path );
-    copy( WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/assets/images/pdf-placeholder.png', $image_path );
+    copy( PDF_THUMBNAIL_INSERTER_PATH . 'assets/images/pdf-placeholder.png', $image_path );
     $published = deletion_private( 'create_pdf_preview_attachment', $pdf, $image_path, 'image/png', 'Owned preview' );
     deletion_assert( ! is_wp_error( $published ), 'A real owned preview is prepared before testing deletion' );
     $image = $published['preview_id'];
-    copy( WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/assets/images/pdf-placeholder.png', $unrelated_path );
+    copy( PDF_THUMBNAIL_INSERTER_PATH . 'assets/images/pdf-placeholder.png', $unrelated_path );
     $unrelated = wp_insert_attachment( array( 'post_title' => 'Unowned image', 'post_mime_type' => 'image/png', 'post_status' => 'inherit', 'post_parent' => $pdf ), $unrelated_path );
 
     $veto = function ( $delete, $post ) use ( $image ) { return (int) $post->ID === $image ? false : $delete; };
@@ -98,7 +98,7 @@ try {
     deletion_assert( get_post( $unrelated ) && is_file( $unrelated_path ), 'An unowned child image survives deletion of the PDF' );
     $stale = deletion_private( 'with_pdf_preview_lock', $pdf_path, function () { throw new RuntimeException( 'Stale writer must not publish' ); } );
     deletion_assert( is_wp_error( $stale ) && 'missing_file' === $stale->get_error_code(), 'A writer with an obsolete validated path cannot publish after deletion' );
-    copy( WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/assets/images/pdf-placeholder.png', $image_path );
+    copy( PDF_THUMBNAIL_INSERTER_PATH . 'assets/images/pdf-placeholder.png', $image_path );
     $orphan = deletion_private( 'create_pdf_preview_attachment', $pdf, $image_path, 'image/png', 'Obsolete parent' );
     deletion_assert( is_wp_error( $orphan ) && ! is_file( $image_path ), 'Publication with a deleted parent rolls back its new image file' );
     echo wp_json_encode( array( 'status' => 'PASS', 'wordpress' => get_bloginfo( 'version' ), 'php' => PHP_VERSION, 'assertions' => $assertions ), JSON_PRETTY_PRINT ) . "\n";

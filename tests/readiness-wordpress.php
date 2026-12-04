@@ -60,23 +60,23 @@ function pti_audit_pdf() {
 }
 function pti_audit_image( $suffix ) {
     $path = $GLOBALS['pti_pdf_path'] . '-' . $suffix . '.png';
-    copy( WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/assets/images/pdf-placeholder.png', $path );
+    copy( PDF_THUMBNAIL_INSERTER_PATH . 'assets/images/pdf-placeholder.png', $path );
     $GLOBALS['pti_created_paths'][] = $path;
     return $path;
 }
 
 try {
-    pti_audit_assert( is_plugin_active( 'pdf-thumbnail-inserter/pdf-thumbnail-inserter.php' ), 'Target plugin active at bootstrap' );
+    pti_audit_assert( is_plugin_active( plugin_basename( PDF_THUMBNAIL_INSERTER_FILE ) ), 'Target plugin active at bootstrap' );
     $block = WP_Block_Type_Registry::get_instance()->get_registered( 'pdf-thumbnail-inserter/pdf-thumbnail' );
     $expected_api = version_compare( get_bloginfo( 'version' ), '6.3', '>=' ) ? 3 : 2;
     pti_audit_assert( $block && $expected_api === $block->api_version, 'Block API matches supported WordPress version' );
 
     // GitHub ZIP users can supply plugin-local translations, outside wordpress.org language packs.
     require_once ABSPATH . WPINC . '/pomo/mo.php';
-    $language_dir = WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/languages';
+    $language_dir = PDF_THUMBNAIL_INSERTER_PATH . 'languages';
     $language_dir_existed = is_dir( $language_dir );
     wp_mkdir_p( $language_dir );
-    $language_path = $language_dir . '/pdf-thumbnail-inserter-el.mo';
+    $language_path = $language_dir . '/svedgfosa-pdf-thumbnail-inserter-el.mo';
     if ( is_file( $language_path ) ) throw new RuntimeException( 'Refusing to replace an existing translation fixture' );
     $catalogue = new MO();
     $catalogue->set_headers( array( 'Content-Type' => 'text/plain; charset=UTF-8', 'Language' => 'el' ) );
@@ -85,12 +85,12 @@ try {
     $greek_locale = function () { return 'el'; };
     add_filter( 'locale', $greek_locale, 100 );
     try {
-        unload_textdomain( 'pdf-thumbnail-inserter', true );
+        unload_textdomain( 'svedgfosa-pdf-thumbnail-inserter', true );
         $pti->load_textdomain();
-        pti_audit_assert( 'Λήψη PDF ελέγχου' === __( 'Download PDF', 'pdf-thumbnail-inserter' ), 'Plugin-local MO translations load on an installation without wordpress.org language packs' );
+        pti_audit_assert( 'Λήψη PDF ελέγχου' === __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter' ), 'Plugin-local MO translations load on an installation without wordpress.org language packs' );
     } finally {
         remove_filter( 'locale', $greek_locale, 100 );
-        unload_textdomain( 'pdf-thumbnail-inserter', true );
+        unload_textdomain( 'svedgfosa-pdf-thumbnail-inserter', true );
         $pti->load_textdomain();
         wp_delete_file( $language_path );
         if ( ! $language_dir_existed ) rmdir( $language_dir );
@@ -136,10 +136,10 @@ try {
     $literal_image = $literal_stem . '[1]-pdf-120x200.png';
     foreach ( array( $literal_pdf, $unrelated_image, $literal_image ) as $literal_path ) $pti_created_paths[] = $literal_path;
     copy( __DIR__ . '/fixtures/one-page.pdf', $literal_pdf );
-    copy( WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/assets/images/pdf-placeholder.png', $unrelated_image );
+    copy( PDF_THUMBNAIL_INSERTER_PATH . 'assets/images/pdf-placeholder.png', $unrelated_image );
     $literal_url = $uploads['url'] . '/' . rawurlencode( basename( $literal_pdf ) );
     pti_audit_assert( '' === pti_audit_private( 'get_pdf_preview_url_from_file_url', $literal_url, false ), 'A literal bracket filename cannot select a different PDF preview through glob expansion' );
-    copy( WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/assets/images/pdf-placeholder.png', $literal_image );
+    copy( PDF_THUMBNAIL_INSERTER_PATH . 'assets/images/pdf-placeholder.png', $literal_image );
     $literal_preview = pti_audit_private( 'get_pdf_preview_url_from_file_url', $literal_url, false );
     pti_audit_assert( basename( $literal_image ) === rawurldecode( basename( $literal_preview ) ), 'Glob discovery still finds a size-suffixed preview for a literal bracket filename' );
     pti_audit_assert( $pdf_id === pti_audit_private( 'get_attachment_id_from_file_url', $pdf_url . '?download=1&version=2' ), 'Real WordPress metadata lookup resolves a Greek URL with query parameters' );
@@ -500,7 +500,7 @@ try {
 
         $previous_core_file = dirname( $pti_pdf_path ) . '/' . pathinfo( $pti_pdf_path, PATHINFO_FILENAME ) . '-pdf-existing.png';
         $pti_created_paths[] = $previous_core_file;
-        copy( WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/assets/images/pdf-placeholder.png', $previous_core_file );
+        copy( PDF_THUMBNAIL_INSERTER_PATH . 'assets/images/pdf-placeholder.png', $previous_core_file );
         $previous_core_meta = array( 'legacy_note' => 'Keep existing PDF metadata', 'sizes' => array( 'full' => array( 'file' => basename( $previous_core_file ), 'width' => 200, 'height' => 300, 'mime-type' => 'image/png' ) ) );
         wp_update_attachment_metadata( $pdf_id, $previous_core_meta );
         $before_core_files = glob( $core_pattern );

@@ -101,7 +101,7 @@ final class PDF_Thumbnail_Inserter_Blocks {
                     $block_content,
                     ! empty( $file_data['attachment_id'] ) ? absint( $file_data['attachment_id'] ) : 0,
                     $file_data['file_url'],
-                    __( 'PDF File', 'pdf-thumbnail-inserter' )
+                    __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter' )
                 );
             }
 

@@ -268,7 +268,7 @@ final class PDF_Thumbnail_Inserter_Cards {
                 $title    = sanitize_text_field( trim( preg_replace( '/[-_]+/u', ' ', $filename ) ) );
 
                 if ( '' === $title ) {
-                    $title = __( 'PDF File', 'pdf-thumbnail-inserter' );
+                    $title = __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter' );
                 }
             }
 
@@ -403,7 +403,7 @@ final class PDF_Thumbnail_Inserter_Cards {
         public function render_gutenberg_pdf_block_as_card( $block_content, $block, $file_data ) {
             $attachment_id = ! empty( $file_data['attachment_id'] ) ? absint( $file_data['attachment_id'] ) : 0;
             $file_url      = $file_data['file_url'];
-            $title         = $this->discovery->get_gutenberg_file_block_title( $block_content, $attachment_id, $file_url, __( 'PDF File', 'pdf-thumbnail-inserter' ) );
+            $title         = $this->discovery->get_gutenberg_file_block_title( $block_content, $attachment_id, $file_url, __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter' ) );
             $thumbnail_url = PDF_THUMBNAIL_INSERTER_URL . 'assets/images/pdf-placeholder.png';
 
             if ( $attachment_id && 'application/pdf' === get_post_mime_type( $attachment_id ) ) {
@@ -417,7 +417,7 @@ final class PDF_Thumbnail_Inserter_Cards {
         public function render_gutenberg_doc_block_as_card( $block_content, $block, $file_data ) {
             $attachment_id = ! empty( $file_data['attachment_id'] ) ? absint( $file_data['attachment_id'] ) : 0;
             $file_url      = $file_data['file_url'];
-            $title         = $this->discovery->get_gutenberg_file_block_title( $block_content, $attachment_id, $file_url, __( 'Document File', 'pdf-thumbnail-inserter' ) );
+            $title         = $this->discovery->get_gutenberg_file_block_title( $block_content, $attachment_id, $file_url, __( 'Document File', 'svedgfosa-pdf-thumbnail-inserter' ) );
 
             return $this->render_gutenberg_file_card( $file_url, $title, $this->get_doc_placeholder_url() );
         }

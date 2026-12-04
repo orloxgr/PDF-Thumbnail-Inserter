@@ -11,7 +11,7 @@ if ( 'local' !== wp_get_environment_type() || ! defined( 'DISABLE_WP_CRON' ) || 
     || '127.0.0.1' !== wp_parse_url( site_url(), PHP_URL_HOST ) ) {
     throw new RuntimeException( 'An explicitly disposable loopback local site with cron disabled is required.' );
 }
-$plugin_file = 'pdf-thumbnail-inserter/pdf-thumbnail-inserter.php';
+$plugin_file = ( getenv( 'PTI_TEST_PLUGIN_SLUG' ) ?: 'svedgfosa-pdf-thumbnail-inserter' ) . '/pdf-thumbnail-inserter.php';
 $option = 'pdf_thumbnail_inserter_defaults';
 $legacy_option = 'pdf_thumbnail_defaults';
 $state_path = WP_CONTENT_DIR . '/.pti-lifecycle-state.json';
@@ -67,7 +67,7 @@ if ( 'init' === $phase ) {
         $autoload = $wpdb->get_var( $wpdb->prepare( "SELECT autoload FROM {$wpdb->options} WHERE option_name = %s", $option ) );
         lifecycle_assert( in_array( $autoload, array( 'no', 'off', 'auto-off' ), true ), 'Migrated plugin settings are not autoloaded' );
         $image_path = dirname( $state['pdf_path'] ) . '/pti-lifecycle-owned.png';
-        copy( WP_PLUGIN_DIR . '/pdf-thumbnail-inserter/assets/images/pdf-placeholder.png', $image_path );
+        copy( PDF_THUMBNAIL_INSERTER_PATH . 'assets/images/pdf-placeholder.png', $image_path );
         $result = lifecycle_private( 'create_pdf_preview_attachment', $state['pdf_id'], $image_path, 'image/png', 'Lifecycle preview' );
         lifecycle_assert( ! is_wp_error( $result ) && $result['generated'], 'The plugin publishes a real owned child preview before lifecycle transitions' );
         $state['preview_id'] = $result['preview_id'];
