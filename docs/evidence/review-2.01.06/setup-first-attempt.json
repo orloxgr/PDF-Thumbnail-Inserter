@@ -1,0 +1,68 @@
+[
+  {
+    "name": "deactivate-old-wp-7.1.5",
+    "status": "PASS",
+    "exit": 0,
+    "assertions": null,
+    "command": [
+      "C:/wamp64/bin/php/php8.2.30/php.exe",
+      "-dxdebug.mode=off",
+      "-dmemory_limit=512M",
+      "C:/wpcli/wp-cli.phar",
+      "plugin",
+      "deactivate",
+      "svedgfosa-pdf-thumbnail-inserter",
+      "--path=<repository>\\dist\\readiness\\wp-7.1.5"
+    ]
+  },
+  {
+    "name": "install-wp-7.1.5",
+    "status": "PASS",
+    "exit": 0,
+    "assertions": null,
+    "command": [
+      "C:/wamp64/bin/php/php8.2.30/php.exe",
+      "-dxdebug.mode=off",
+      "-dmemory_limit=512M",
+      "C:/wpcli/wp-cli.phar",
+      "plugin",
+      "install",
+      "<repository>\\dist\\svedgfosa-pdf-thumbnail-inserter-featured-images-2.01.06.zip",
+      "--force",
+      "--activate",
+      "--path=<repository>\\dist\\readiness\\wp-7.1.5"
+    ]
+  },
+  {
+    "name": "active-wp-7.1.5",
+    "status": "PASS",
+    "exit": 0,
+    "assertions": null,
+    "command": [
+      "C:/wamp64/bin/php/php8.2.30/php.exe",
+      "-dxdebug.mode=off",
+      "-dmemory_limit=512M",
+      "C:/wpcli/wp-cli.phar",
+      "plugin",
+      "is-active",
+      "svedgfosa-pdf-thumbnail-inserter-featured-images",
+      "--path=<repository>\\dist\\readiness\\wp-7.1.5"
+    ]
+  },
+  {
+    "name": "deactivate-old-wp-6.0",
+    "status": "FAIL",
+    "exit": 1,
+    "assertions": null,
+    "command": [
+      "C:/wamp64/bin/php/php8.2.30/php.exe",
+      "-dxdebug.mode=off",
+      "-dmemory_limit=512M",
+      "C:/wpcli/wp-cli.phar",
+      "plugin",
+      "deactivate",
+      "svedgfosa-pdf-thumbnail-inserter",
+      "--path=<repository>\\dist\\readiness\\wp-6.0"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "current_version": "2.01.06",
+  "baseline_version": "2.01.05",
+  "actual_wgl_template_assertions": 13,
+  "actual_baseline_assertions": 13,
+  "new_plugin_diagnostics": 0,
+  "vendor_diagnostics_match_published_baseline": true,
+  "vendor_diagnostics_per_feature_state": [
+    2,
+    8
+  ],
+  "note": "TheGov 2.0.20 logs existing unset-logo and false image-source array diagnostics. They reproduce with published 2.01.05 and are retained, not suppressed or claimed fixed."
+}

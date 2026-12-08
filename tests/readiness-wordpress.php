@@ -76,7 +76,7 @@ try {
     $language_dir = PDF_THUMBNAIL_INSERTER_PATH . 'languages';
     $language_dir_existed = is_dir( $language_dir );
     wp_mkdir_p( $language_dir );
-    $language_path = $language_dir . '/svedgfosa-pdf-thumbnail-inserter-el.mo';
+    $language_path = $language_dir . '/svedgfosa-pdf-thumbnail-inserter-featured-images-el.mo';
     if ( is_file( $language_path ) ) throw new RuntimeException( 'Refusing to replace an existing translation fixture' );
     $catalogue = new MO();
     $catalogue->set_headers( array( 'Content-Type' => 'text/plain; charset=UTF-8', 'Language' => 'el' ) );
@@ -85,12 +85,12 @@ try {
     $greek_locale = function () { return 'el'; };
     add_filter( 'locale', $greek_locale, 100 );
     try {
-        unload_textdomain( 'svedgfosa-pdf-thumbnail-inserter', true );
+        unload_textdomain( 'svedgfosa-pdf-thumbnail-inserter-featured-images', true );
         $pti->load_textdomain();
-        pti_audit_assert( 'Λήψη PDF ελέγχου' === __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter' ), 'Plugin-local MO translations load on an installation without wordpress.org language packs' );
+        pti_audit_assert( 'Λήψη PDF ελέγχου' === __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ), 'Plugin-local MO translations load on an installation without wordpress.org language packs' );
     } finally {
         remove_filter( 'locale', $greek_locale, 100 );
-        unload_textdomain( 'svedgfosa-pdf-thumbnail-inserter', true );
+        unload_textdomain( 'svedgfosa-pdf-thumbnail-inserter-featured-images', true );
         $pti->load_textdomain();
         wp_delete_file( $language_path );
         if ( ! $language_dir_existed ) rmdir( $language_dir );

@@ -1,5 +1,12 @@
 # Svedgfosa PDF Thumbnail Inserter & Featured Images — current readiness
 
+## Version 2.01.06 — reviewer findings resolved
+
+Use the assigned `featured-images` slug/text domain, remove redundant core includes and close all owned buffers explicitly. Native tests cover actual core enhancement, the Elementor opt-out, legacy templates, exception cleanup and frontend helper dependencies. Plugin Check and annotation-free WPCS: **0 errors / 0 warnings**. No WordPress.org upload or email has been sent.
+
+- [Findings, corrections, all checks and limits](review-2.01.06.md), [machine-readable results](review-2.01.06.json), [Plugin Check](plugin-check-2.01.06.json), [manifest](release-manifest-2.01.06.json) and [evidence](evidence/review-2.01.06/).
+- [Reusable review guidance](plugin-review-readiness.md) and [skill coverage lessons](wordpress-review-lessons.md).
+
 ## Version 2.01.05 — distinctive directory identity
 
 Adopt the owner-selected Svedgfosa name, distribution folder and text domain while retaining stored content, settings and public APIs. The exact renamed ZIP passes Plugin Check and annotation-free WPCS with **0 errors / 0 warnings**, native regressions and the real transition from the published 2.01.04 package. WordPress.org slug reservation/upload remain pending; this GitHub release does not constitute directory approval.

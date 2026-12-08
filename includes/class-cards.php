@@ -203,6 +203,7 @@ final class PDF_Thumbnail_Inserter_Cards {
             $button_title = trim( $context['button_text'] . ' ' . $preview_data['title'] );
 
             ob_start();
+            try {
             ?>
             <div class="pti-card-wrap">
                 <figure class="pti-card">
@@ -233,7 +234,10 @@ final class PDF_Thumbnail_Inserter_Cards {
             </div>
             <?php
 
-            return (string) ob_get_clean();
+                return (string) ob_get_contents();
+            } finally {
+                ob_end_clean();
+            }
         }
 
         public function render_legacy_url_card( $atts, $context = array() ) {
@@ -268,7 +272,7 @@ final class PDF_Thumbnail_Inserter_Cards {
                 $title    = sanitize_text_field( trim( preg_replace( '/[-_]+/u', ' ', $filename ) ) );
 
                 if ( '' === $title ) {
-                    $title = __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter' );
+                    $title = __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter-featured-images' );
                 }
             }
 
@@ -288,6 +292,7 @@ final class PDF_Thumbnail_Inserter_Cards {
             $legacy_style = $this->get_grid_style( $atts ) . ';width:' . $this->settings->sanitize_css_dimension( $atts['thumbnail_width'], $this->settings->get_defaults()['thumbnail_width'] ) . ';margin:10px;display:inline-block;text-align:center';
 
             ob_start();
+            try {
             ?>
             <div class="pti-card-wrap" style="<?php echo esc_attr( $legacy_style ); ?>">
                 <figure class="pti-card">
@@ -318,7 +323,10 @@ final class PDF_Thumbnail_Inserter_Cards {
             </div>
             <?php
 
-            return (string) ob_get_clean();
+                return (string) ob_get_contents();
+            } finally {
+                ob_end_clean();
+            }
         }
 
         public function get_shortcode_atts( $atts ) {
@@ -403,7 +411,7 @@ final class PDF_Thumbnail_Inserter_Cards {
         public function render_gutenberg_pdf_block_as_card( $block_content, $block, $file_data ) {
             $attachment_id = ! empty( $file_data['attachment_id'] ) ? absint( $file_data['attachment_id'] ) : 0;
             $file_url      = $file_data['file_url'];
-            $title         = $this->discovery->get_gutenberg_file_block_title( $block_content, $attachment_id, $file_url, __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter' ) );
+            $title         = $this->discovery->get_gutenberg_file_block_title( $block_content, $attachment_id, $file_url, __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
             $thumbnail_url = PDF_THUMBNAIL_INSERTER_URL . 'assets/images/pdf-placeholder.png';
 
             if ( $attachment_id && 'application/pdf' === get_post_mime_type( $attachment_id ) ) {
@@ -417,7 +425,7 @@ final class PDF_Thumbnail_Inserter_Cards {
         public function render_gutenberg_doc_block_as_card( $block_content, $block, $file_data ) {
             $attachment_id = ! empty( $file_data['attachment_id'] ) ? absint( $file_data['attachment_id'] ) : 0;
             $file_url      = $file_data['file_url'];
-            $title         = $this->discovery->get_gutenberg_file_block_title( $block_content, $attachment_id, $file_url, __( 'Document File', 'svedgfosa-pdf-thumbnail-inserter' ) );
+            $title         = $this->discovery->get_gutenberg_file_block_title( $block_content, $attachment_id, $file_url, __( 'Document File', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
 
             return $this->render_gutenberg_file_card( $file_url, $title, $this->get_doc_placeholder_url() );
         }
@@ -495,6 +503,7 @@ final class PDF_Thumbnail_Inserter_Cards {
             $allow_custom_overrides = 1 === count( $attachment_ids );
 
             ob_start();
+            try {
             ?>
             <div class="<?php echo esc_attr( $classes ); ?>" style="<?php echo esc_attr( $wrapper_style ); ?>">
                 <div class="pti-grid">
@@ -522,6 +531,9 @@ final class PDF_Thumbnail_Inserter_Cards {
             </div>
             <?php
 
-            return (string) ob_get_clean();
+                return (string) ob_get_contents();
+            } finally {
+                ob_end_clean();
+            }
         }
 }

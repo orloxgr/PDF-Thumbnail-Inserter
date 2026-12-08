@@ -4,8 +4,8 @@ if ( 'cli' !== PHP_SAPI ) exit;
 define( 'ABSPATH', __DIR__ . '/' );
 $pti_hooks = array();
 function plugin_dir_path( $file ) { return str_replace( '\\', '/', dirname( $file ) ) . '/'; }
-function plugin_dir_url( $file ) { return 'https://example.invalid/wp-content/plugins/svedgfosa-pdf-thumbnail-inserter/'; }
-function plugin_basename( $file ) { return 'svedgfosa-pdf-thumbnail-inserter/' . basename( $file ); }
+function plugin_dir_url( $file ) { return 'https://example.invalid/wp-content/plugins/svedgfosa-pdf-thumbnail-inserter-featured-images/'; }
+function plugin_basename( $file ) { return 'svedgfosa-pdf-thumbnail-inserter-featured-images/' . basename( $file ); }
 function pti_record_hook( $kind, $args ) {
     if ( ! is_callable( $args[1] ) ) throw new RuntimeException( 'Non-callable hook: ' . $args[0] );
     $args[1] = array( get_class( $args[1][0] ), $args[1][1] );

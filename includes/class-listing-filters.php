@@ -5,6 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class PDF_Thumbnail_Inserter_ListingFilters {
+    /** @var string Template selected by WordPress on cores without the enhancement buffer. */
+    private $legacy_template = '';
+
     /** @var PDF_Thumbnail_Inserter */
     private $callbacks;
 
@@ -238,7 +241,53 @@ final class PDF_Thumbnail_Inserter_ListingFilters {
                 return;
             }
 
+            // Core owns the response buffer and its lifecycle on WordPress 6.9+.
+            if ( function_exists( 'wp_start_template_enhancement_output_buffer' ) && function_exists( 'wp_should_output_buffer_template_for_enhancement' ) ) {
+                add_filter( 'wp_template_enhancement_output_buffer', array( $this->callbacks, 'filter_listing_output' ) );
+                if ( wp_should_output_buffer_template_for_enhancement() ) {
+                    return;
+                }
+                // Elementor can opt out of core enhancement. Preserve that decision.
+                remove_filter( 'wp_template_enhancement_output_buffer', array( $this->callbacks, 'filter_listing_output' ) );
+            }
+
+            // Legacy cores and core-buffer opt-outs use a balanced, scoped adapter.
+            add_filter( 'template_include', array( $this, 'wrap_legacy_listing_template' ), PHP_INT_MAX );
+        }
+
+        public function wrap_legacy_listing_template( $template ) {
+            $wrapper = PDF_THUMBNAIL_INSERTER_PATH . 'includes/listing-template.php';
+            if ( ! is_string( $template ) || $wrapper === $template || ! is_file( $template ) || ! is_readable( $template ) ) {
+                return $template;
+            }
+            $this->legacy_template = $template;
+            add_action( 'pdf_thumbnail_inserter_render_legacy_listing', array( $this, 'render_legacy_listing_template' ) );
+            return $wrapper;
+        }
+
+        public function render_legacy_listing_template() {
+            $template = $this->legacy_template;
+            $this->legacy_template = '';
+            if ( '' === $template ) {
+                return;
+            }
+
+            $initial_level = ob_get_level();
+            $completed = false;
             ob_start( array( $this->callbacks, 'filter_listing_output' ) );
+            try {
+                // Use the normal WordPress globals/query-variable template environment.
+                load_template( $template, false );
+                $completed = true;
+            } finally {
+                // Discard incomplete output on failure; retain all pre-existing buffers.
+                while ( ob_get_level() > $initial_level ) {
+                    $closed = $completed ? ob_end_flush() : ob_end_clean();
+                    if ( ! $closed ) {
+                        break;
+                    }
+                }
+            }
         }
 
         public function filter_listing_output( $html ) {

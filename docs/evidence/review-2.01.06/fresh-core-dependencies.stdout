@@ -1,0 +1,16 @@
+{
+    "status": "PASS",
+    "wordpress": "7.1.5",
+    "php": "8.2.30",
+    "assertions": [
+        "Normal core bootstrap already provides wp_get_image_editor",
+        "The frontend starts without the admin image metadata API",
+        "Plugin bootstrap does not load unused admin file\/media libraries",
+        "The environment\/editor check works through the core-loaded image-editor API",
+        "Testing server availability does not load the unused admin image library",
+        "A real frontend\/programmatic preview publishes successfully without preloaded admin image APIs",
+        "The metadata operation conditionally loads and uses its required image API",
+        "Preview publication never loads the unrelated admin file\/media libraries",
+        "Real image dimensions are persisted after the conditional dependency is loaded"
+    ]
+}

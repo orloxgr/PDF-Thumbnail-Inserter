@@ -73,12 +73,12 @@ final class PDF_Thumbnail_Inserter_Assets {
                     true
                 );
                 wp_localize_script( 'pdf-thumbnail-admin', 'pdfThumbnailServerMaintenance', array( 'labels' => array(
-                    'start' => __( 'Generate Missing Previews on Server', 'svedgfosa-pdf-thumbnail-inserter' ),
-                    'resume' => __( 'Continue Generating Previews on Server', 'svedgfosa-pdf-thumbnail-inserter' ),
-                    'working' => __( 'Generating...', 'svedgfosa-pdf-thumbnail-inserter' ),
+                    'start' => __( 'Generate Missing Previews on Server', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                    'resume' => __( 'Continue Generating Previews on Server', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                    'working' => __( 'Generating...', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
                     /* translators: 1: WordPress-generated previews, 2: plugin-generated previews, 3: failed PDFs, 4: already-existing previews. */
-                    'progress' => __( 'WordPress previews: %1$d · Plugin previews: %2$d · Failed: %3$d · Already present: %4$d', 'svedgfosa-pdf-thumbnail-inserter' ),
-                    'error' => __( 'Could not process server previews. Refresh the page and try again.', 'svedgfosa-pdf-thumbnail-inserter' ),
+                    'progress' => __( 'WordPress previews: %1$d · Plugin previews: %2$d · Failed: %3$d · Already present: %4$d', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                    'error' => __( 'Could not process server previews. Refresh the page and try again.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
                 ) ) );
                 wp_enqueue_style(
                     'pdf-thumbnail-admin',
@@ -100,20 +100,20 @@ final class PDF_Thumbnail_Inserter_Assets {
                         'ajaxUrl' => admin_url( 'admin-ajax.php' ),
                         'nonce'   => wp_create_nonce( PDF_Thumbnail_Inserter::NONCE_ACTION ),
                         'labels'  => array(
-                            'checking'       => __( 'Checking PDFs without previews...', 'svedgfosa-pdf-thumbnail-inserter' ),
-                            'none'           => __( 'No missing PDF previews were found.', 'svedgfosa-pdf-thumbnail-inserter' ),
+                            'checking'       => __( 'Checking PDFs without previews...', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                            'none'           => __( 'No missing PDF previews were found.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
                             /* translators: 1: Current PDF number, 2: Total PDFs, 3: PDF title. */
-                            'rendering'      => __( 'Rendering %1$d of %2$d: %3$s', 'svedgfosa-pdf-thumbnail-inserter' ),
+                            'rendering'      => __( 'Rendering %1$d of %2$d: %3$s', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
                             /* translators: 1: Current PDF number, 2: Total PDFs, 3: PDF title. */
-                            'saving'         => __( 'Saving %1$d of %2$d: %3$s', 'svedgfosa-pdf-thumbnail-inserter' ),
+                            'saving'         => __( 'Saving %1$d of %2$d: %3$s', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
                             /* translators: 1: Generated previews, 2: Skipped PDFs, 3: Failed previews. */
-                            'complete'       => __( 'Browser previews complete: %1$d generated, %2$d skipped, %3$d failed.', 'svedgfosa-pdf-thumbnail-inserter' ),
-                            'failed'         => __( 'Browser preview generation failed.', 'svedgfosa-pdf-thumbnail-inserter' ),
-                            'buttonWorking'  => __( 'Generating...', 'svedgfosa-pdf-thumbnail-inserter' ),
-                            'buttonDefault'  => __( 'Generate Missing Previews in Browser', 'svedgfosa-pdf-thumbnail-inserter' ),
-                            'renderError'    => __( 'Could not render the PDF in this browser.', 'svedgfosa-pdf-thumbnail-inserter' ),
-                            'uploadError'    => __( 'Could not save the rendered preview.', 'svedgfosa-pdf-thumbnail-inserter' ),
-                            'unknownError'   => __( 'Unknown error.', 'svedgfosa-pdf-thumbnail-inserter' ),
+                            'complete'       => __( 'Browser previews complete: %1$d generated, %2$d skipped, %3$d failed.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                            'failed'         => __( 'Browser preview generation failed.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                            'buttonWorking'  => __( 'Generating...', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                            'buttonDefault'  => __( 'Generate Missing Previews in Browser', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                            'renderError'    => __( 'Could not render the PDF in this browser.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                            'uploadError'    => __( 'Could not save the rendered preview.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                            'unknownError'   => __( 'Unknown error.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
                         ),
                     )
                 );
@@ -136,8 +136,8 @@ final class PDF_Thumbnail_Inserter_Assets {
                         'nonce'   => wp_create_nonce( PDF_Thumbnail_Inserter::NONCE_ACTION ),
                         'columns' => $this->settings->get_insert_column_defaults(),
                         'labels'  => array(
-                            'selectPdf'       => __( 'Select PDF File', 'svedgfosa-pdf-thumbnail-inserter' ),
-                            'error'           => __( 'An error occurred while preparing the PDF shortcode.', 'svedgfosa-pdf-thumbnail-inserter' ),
+                            'selectPdf'       => __( 'Select PDF File', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                            'error'           => __( 'An error occurred while preparing the PDF shortcode.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
                         ),
                     )
                 );
@@ -162,11 +162,11 @@ final class PDF_Thumbnail_Inserter_Assets {
                 'nonce'       => wp_create_nonce( PDF_Thumbnail_Inserter::NONCE_ACTION ),
                 'rendererUrl' => PDF_THUMBNAIL_INSERTER_URL . 'assets/js/browser-preview.js?ver=' . PDF_Thumbnail_Inserter::VERSION,
                 'labels'      => array(
-                    'working' => __( 'Creating PDF preview:', 'svedgfosa-pdf-thumbnail-inserter' ),
-                    'complete' => __( 'PDF previews saved:', 'svedgfosa-pdf-thumbnail-inserter' ),
-                    'failed' => __( 'PDF previews failed:', 'svedgfosa-pdf-thumbnail-inserter' ),
-                    'skipped' => __( 'Existing previews kept:', 'svedgfosa-pdf-thumbnail-inserter' ),
-                    'unknownError' => __( 'Could not generate or save the PDF preview.', 'svedgfosa-pdf-thumbnail-inserter' ),
+                    'working' => __( 'Creating PDF preview:', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                    'complete' => __( 'PDF previews saved:', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                    'failed' => __( 'PDF previews failed:', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                    'skipped' => __( 'Existing previews kept:', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                    'unknownError' => __( 'Could not generate or save the PDF preview.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
                 ),
             ) );
         }

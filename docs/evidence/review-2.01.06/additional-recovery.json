@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "inspected_commit": "794e6bc237e9631470956d835eee4e9a174f9229",
+  "restored": [
+    {
+      "file": "blocks/pdf-thumbnail/block.json",
+      "salvaged_bytes": 1698,
+      "restored_bytes": 1698
+    },
+    {
+      "file": "blocks/pdf-thumbnail/index.js",
+      "salvaged_bytes": 12894,
+      "restored_bytes": 12894
+    },
+    {
+      "file": "readme.txt",
+      "salvaged_bytes": 3036,
+      "restored_bytes": 3036
+    }
+  ]
+}

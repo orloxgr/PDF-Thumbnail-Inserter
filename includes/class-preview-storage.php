@@ -42,7 +42,7 @@ final class PDF_Thumbnail_Inserter_PreviewStorage {
                 // A deletion can finish after a writer validated its path but before it obtained the lock.
                 clearstatcache( true, $pdf_path );
                 if ( ! is_file( $pdf_path ) || ! is_readable( $pdf_path ) ) {
-                    return new WP_Error( 'missing_file', __( 'Original PDF file could not be found.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                    return new WP_Error( 'missing_file', __( 'Original PDF file could not be found.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
                 }
                 return call_user_func( $callback );
             } );
@@ -63,28 +63,29 @@ final class PDF_Thumbnail_Inserter_PreviewStorage {
         /** @return SplFileObject|WP_Error */
         public function acquire_preview_file_lock( $lock_path ) {
             if ( is_link( $lock_path ) || ( file_exists( $lock_path ) && ! is_file( $lock_path ) ) ) {
-                return new WP_Error( 'preview_lock_failed', __( 'Could not lock PDF preview generation.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'preview_lock_failed', __( 'Could not lock PDF preview generation.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
             }
 
             // A native stream is required for the OS advisory lock; no credentials or remote filesystem are involved.
             try {
                 $lock = new SplFileObject( $lock_path, 'c' );
             } catch ( RuntimeException $error ) {
-                return new WP_Error( 'preview_lock_failed', __( 'Could not lock PDF preview generation.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'preview_lock_failed', __( 'Could not lock PDF preview generation.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
             }
 
             if ( ! $lock->flock( LOCK_EX | LOCK_NB ) ) {
                 unset( $lock );
-                return new WP_Error( 'preview_busy', __( 'A preview operation is already running. Please try again shortly.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'preview_busy', __( 'A preview operation is already running. Please try again shortly.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
             }
             return $lock;
         }
 
         /** Publish an owned image only after metadata succeeds; roll back failed writes. */
         public function create_pdf_preview_attachment( $attachment_id, $path, $mime, $title ) {
-            require_once ABSPATH . 'wp-admin/includes/image.php';
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-            require_once ABSPATH . 'wp-admin/includes/media.php';
+            if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
+                // This API is not bootstrapped on frontend/programmatic preview requests.
+                require_once ABSPATH . 'wp-admin/includes/image.php';
+            }
 
             $old_preview_id = absint( get_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ID, true ) );
             $preview_id = 0;
@@ -97,7 +98,7 @@ final class PDF_Thumbnail_Inserter_PreviewStorage {
                 $inserted = wp_insert_attachment(
                     array(
                         'post_mime_type' => $mime,
-                        'post_title'     => $title . ' ' . __( 'Preview', 'svedgfosa-pdf-thumbnail-inserter' ),
+                        'post_title'     => $title . ' ' . __( 'Preview', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
                         'post_content'   => '',
                         'post_status'    => 'inherit',
                         'post_parent'    => $attachment_id,
@@ -112,25 +113,25 @@ final class PDF_Thumbnail_Inserter_PreviewStorage {
                 $preview_id = $inserted;
                 $metadata = wp_generate_attachment_metadata( $preview_id, $path );
                 if ( is_wp_error( $metadata ) || empty( $metadata['width'] ) || empty( $metadata['height'] ) ) {
-                    return new WP_Error( 'preview_metadata_failed', __( 'Could not create preview image metadata.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                    return new WP_Error( 'preview_metadata_failed', __( 'Could not create preview image metadata.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
                 }
                 wp_update_attachment_metadata( $preview_id, $metadata );
                 // A false return may mean unchanged data; verify the persisted record instead.
                 $stored_metadata = wp_get_attachment_metadata( $preview_id, true );
                 if ( ! is_array( $stored_metadata ) || empty( $stored_metadata['file'] ) || empty( $stored_metadata['width'] ) || empty( $stored_metadata['height'] ) ) {
-                    return new WP_Error( 'preview_metadata_failed', __( 'Could not save preview image metadata.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                    return new WP_Error( 'preview_metadata_failed', __( 'Could not save preview image metadata.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
                 }
                 $thumbnail_url = $this->previews->get_image_url_with_size_fallback( $preview_id, 'medium' );
                 if ( ! get_attached_file( $preview_id, true ) || '' === $thumbnail_url ) {
-                    return new WP_Error( 'preview_metadata_failed', __( 'Could not save the preview image file reference.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                    return new WP_Error( 'preview_metadata_failed', __( 'Could not save the preview image file reference.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
                 }
                 if ( 'application/pdf' !== get_post_mime_type( $attachment_id ) ) {
-                    return new WP_Error( 'invalid_pdf', __( 'The original PDF attachment no longer exists.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                    return new WP_Error( 'invalid_pdf', __( 'The original PDF attachment no longer exists.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
                 }
                 update_post_meta( $preview_id, PDF_Thumbnail_Inserter::META_PARENT_PDF, $attachment_id );
                 update_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ID, $preview_id );
                 if ( ! $this->is_owned_pdf_preview( $preview_id, $attachment_id ) || $preview_id !== absint( get_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ID, true ) ) ) {
-                    return new WP_Error( 'preview_metadata_failed', __( 'Could not save preview ownership metadata.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                    return new WP_Error( 'preview_metadata_failed', __( 'Could not save preview ownership metadata.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
                 }
                 $published = true;
                 $this->featured_images->invalidate_preview_caches();

@@ -25,7 +25,7 @@ function pti_assert( $condition, $message ) {
     $GLOBALS['pti_assertions'] = ( $GLOBALS['pti_assertions'] ?? 0 ) + 1;
 }
 
-$plugin_file = 'svedgfosa-pdf-thumbnail-inserter/pdf-thumbnail-inserter.php';
+$plugin_file = 'svedgfosa-pdf-thumbnail-inserter-featured-images/pdf-thumbnail-inserter.php';
 wp_set_current_user( 1 );
 if ( defined( 'PTI_TEST_INSTALL' ) && PTI_TEST_INSTALL ) {
     require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';

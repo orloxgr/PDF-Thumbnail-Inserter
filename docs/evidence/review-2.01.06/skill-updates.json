@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "canonical_reference_sha256": "92dce7d3c1f0ec6af297434f34aaeb73912a690bf5b2ac93379f5aea56bab8e9",
+  "updates": [
+    {
+      "skill": "<repository>\\.agents\\skills\\wp-plugin-development",
+      "reference": "plugin-review-readiness.md",
+      "status": "updated"
+    },
+    {
+      "skill": "<global-skills>\\wp-plugin-development",
+      "reference": "plugin-review-readiness.md",
+      "status": "updated"
+    },
+    {
+      "skill": "<repository>\\.agents\\skills\\wp-plugin-directory-guidelines",
+      "reference": "plugin-review-readiness.md",
+      "status": "updated"
+    }
+  ]
+}

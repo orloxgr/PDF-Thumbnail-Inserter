@@ -152,7 +152,7 @@ final class PDF_Thumbnail_Inserter_Elementor {
                     }
 
                     public function get_title() {
-                        return __( 'Featured Image or First PDF Preview', 'svedgfosa-pdf-thumbnail-inserter' );
+                        return __( 'Featured Image or First PDF Preview', 'svedgfosa-pdf-thumbnail-inserter-featured-images' );
                     }
 
                     public function get_group() {
@@ -192,7 +192,7 @@ final class PDF_Thumbnail_Inserter_Elementor {
                     }
 
                     public function get_title() {
-                        return __( 'Featured Image or First PDF Preview', 'svedgfosa-pdf-thumbnail-inserter' );
+                        return __( 'Featured Image or First PDF Preview', 'svedgfosa-pdf-thumbnail-inserter-featured-images' );
                     }
 
                     public function get_icon() {

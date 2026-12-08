@@ -1,0 +1,27 @@
+{
+    "status": "PASS",
+    "wordpress": "6.0",
+    "php": "7.4.27",
+    "assertions": [
+        "Registering listing enhancement never opens a plugin response buffer",
+        "Legacy core or actual integration opt-out selects the scoped template adapter",
+        "The scoped adapter does not install a second core enhancement transformation",
+        "Legacy adapter selects a real plugin wrapper for normal",
+        "Legacy normal preserves pre-existing buffers and closes every render-local buffer",
+        "Legacy normal transforms completed output once and discards incomplete output",
+        "Legacy normal preserves exception propagation",
+        "Legacy adapter selects a real plugin wrapper for nested",
+        "Legacy nested preserves pre-existing buffers and closes every render-local buffer",
+        "Legacy nested transforms completed output once and discards incomplete output",
+        "Legacy nested preserves exception propagation",
+        "Legacy adapter selects a real plugin wrapper for exception",
+        "Legacy exception preserves pre-existing buffers and closes every render-local buffer",
+        "Legacy exception transforms completed output once and discards incomplete output",
+        "Legacy exception preserves exception propagation",
+        "An empty original template is not replaced",
+        "An unreadable template is not replaced",
+        "A real KSES hook exception closes nested card\/grid buffers without leaking partial output",
+        "A real translation hook exception closes the local SVG buffer",
+        "Disabled setting installs no response enhancement or template adapter"
+    ]
+}

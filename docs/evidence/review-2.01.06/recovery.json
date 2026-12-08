@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "source_commit": "794e6bc237e9631470956d835eee4e9a174f9229",
+  "files": [
+    {
+      "file": "README.md",
+      "salvaged_bytes": 6667,
+      "restored_bytes": 6617,
+      "salvaged_sha256": "6792e2b573e7ea1c2ecd5b2e9486ec7e080316386bd06cca7eee8150bef97b69",
+      "restored_sha256": "b90bf0dde1d64718ee0875c4705cc105f5f265b183db2e563efdead6dedf9cc0"
+    },
+    {
+      "file": "docs/evidence/rebrand-2.01.05/pdfjs.json",
+      "salvaged_bytes": 0,
+      "restored_bytes": 40246,
+      "salvaged_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "restored_sha256": "44d6fea1956cbca7786276b519ce321f154d70383696a8256c25a67927ef258c"
+    },
+    {
+      "file": "docs/release-manifest-2.01.05.json",
+      "salvaged_bytes": 0,
+      "restored_bytes": 37781,
+      "salvaged_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "restored_sha256": "34f5b0cc6c248e1dd16d3b871e70c5c31a922d1847baab5bd597e1350b1d8c1b"
+    },
+    {
+      "file": "scripts/package.py",
+      "salvaged_bytes": 0,
+      "restored_bytes": 3799,
+      "salvaged_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "restored_sha256": "452147c10643f1471033f2e88def5ec08e46e8cb488d5760d43b6156574766d2"
+    },
+    {
+      "file": "tests/wordpress-integration.php",
+      "salvaged_bytes": 0,
+      "restored_bytes": 11749,
+      "salvaged_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "restored_sha256": "7b1320b694113c77c9565289e025ae0224f5aaf8a858fdd10886810be500ed4d"
+    }
+  ]
+}

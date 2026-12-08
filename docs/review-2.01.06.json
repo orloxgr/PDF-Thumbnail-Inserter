@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "date": "2026-12-08",
+  "version": "2.01.06",
+  "slug": "svedgfosa-pdf-thumbnail-inserter-featured-images",
+  "sha256": "7d4d66de65df9d60874a8e67e71d082230d20cf3464d084194b908faec5c4ba7",
+  "files": 252,
+  "release_gate_checks": 53,
+  "plugin_check": {
+    "version": "2.2.0",
+    "errors": 0,
+    "warnings": 0,
+    "checks": 36,
+    "runtime_checks": 5
+  },
+  "wpcs_security": {
+    "errors": 0,
+    "warnings": 0,
+    "runtime_suppressions": 0,
+    "annotations_ignored": true
+  },
+  "native_assertions": 1116,
+  "native_security_assertions": 62,
+  "listing_buffer_assertions": 65,
+  "frontend_core_dependency_assertions": 9,
+  "elementor_skin_assertions": 33,
+  "http_maintenance_assertions": 37,
+  "fresh_lifecycle_assertions": 59,
+  "published_2_01_05_folder_transition_assertions": 75,
+  "syntax_checks": 71,
+  "phpstan": {
+    "level": 5,
+    "findings": 0,
+    "negative_contract_probes": 7
+  },
+  "compatibility": "PHPCompatibilityWP 7.4-8.4: 0 errors / 0 warnings",
+  "actual_wgl_template_http": {
+    "status": "PASS",
+    "current_version": "2.01.06",
+    "baseline_version": "2.01.05",
+    "actual_wgl_template_assertions": 13,
+    "actual_baseline_assertions": 13,
+    "new_plugin_diagnostics": 0,
+    "vendor_diagnostics_match_published_baseline": true,
+    "vendor_diagnostics_per_feature_state": [
+      2,
+      8
+    ],
+    "note": "TheGov 2.0.20 logs existing unset-logo and false image-source array diagnostics. They reproduce with published 2.01.05 and are retained, not suppressed or claimed fixed."
+  },
+  "environments": [
+    "WordPress 6.0 / PHP 7.4.27 / MariaDB 11.4.12, without and with Imagick/Ghostscript",
+    "WordPress 7.1.5 / PHP 8.2.30 / SQLite integration 3.1.3, without and with Imagick/Ghostscript",
+    "Elementor / Elementor Pro 4.4.1"
+  ],
+  "recovery": {
+    "git_fsck_exit": 0,
+    "preserved_and_restored_tracked_files": 8,
+    "wordpress_core_checksums": [
+      "6.0",
+      "7.1.5"
+    ],
+    "plugin_checksums": [
+      "Plugin Check 2.2.0",
+      "SQLite integration 3.1.3"
+    ]
+  },
+  "skills": {
+    "modified": [
+      "repository wp-plugin-development",
+      "global wp-plugin-development",
+      "repository wp-plugin-directory-guidelines"
+    ],
+    "structural_validation": "PASS for all three",
+    "tracked_reference": "docs/plugin-review-readiness.md"
+  },
+  "wordpress_org_submission": false,
+  "limits": [
+    "No new full-browser visual session; the previously documented editor iframe limitation remains.",
+    "Native core/adapter/real skin/HTTP checks were executed; a complete WGL theme visual session was not.",
+    "TheGov 2.0.20 emits two unset-logo warnings with the feature off and eight theme diagnostics with it on, including false image-source array handling. The same diagnostics reproduce with the actual published 2.01.05 ZIP; they are retained and are not claimed fixed.",
+    "WordPress 7.2 was not rerun; the official version API still offered 7.1.5 at verification time. Tested up to remains 7.1.",
+    "PHP 7.4.27 and 8.2.30 were executed; the entire 7.4-8.4 range was checked statically.",
+    "No production site was modified; no WordPress.org upload or email was sent."
+  ]
+}

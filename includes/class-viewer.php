@@ -81,8 +81,8 @@ final class PDF_Thumbnail_Inserter_Viewer {
                 status_header( 404 );
                 nocache_headers();
                 wp_die(
-                    esc_html__( 'PDF preview unavailable.', 'svedgfosa-pdf-thumbnail-inserter' ),
-                    esc_html__( 'PDF preview unavailable.', 'svedgfosa-pdf-thumbnail-inserter' ),
+                    esc_html__( 'PDF preview unavailable.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
+                    esc_html__( 'PDF preview unavailable.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
                     array( 'response' => 404 )
                 );
             }
@@ -101,15 +101,15 @@ final class PDF_Thumbnail_Inserter_Viewer {
             <head>
                 <meta charset="<?php echo esc_attr( get_bloginfo( 'charset' ) ); ?>">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
-                <title><?php echo esc_html__( 'PDF preview', 'svedgfosa-pdf-thumbnail-inserter' ); ?></title>
+                <title><?php echo esc_html__( 'PDF preview', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ); ?></title>
                 <?php wp_print_styles( array( 'pdf-thumbnail-viewer' ) ); ?>
             </head>
             <body>
-                <main id="viewer" aria-label="<?php echo esc_attr__( 'PDF preview', 'svedgfosa-pdf-thumbnail-inserter' ); ?>"
+                <main id="viewer" aria-label="<?php echo esc_attr__( 'PDF preview', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ); ?>"
                     <?php /* translators: 1: current PDF page, 2: total PDF pages. */ ?>
-                    data-page-label="<?php echo esc_attr__( 'Page %1$d of %2$d', 'svedgfosa-pdf-thumbnail-inserter' ); ?>"
-                    data-error-label="<?php echo esc_attr__( 'The PDF preview could not be loaded.', 'svedgfosa-pdf-thumbnail-inserter' ); ?>"></main>
-                <div id="status" role="status" aria-live="polite"><?php echo esc_html__( 'Loading PDF preview...', 'svedgfosa-pdf-thumbnail-inserter' ); ?></div>
+                    data-page-label="<?php echo esc_attr__( 'Page %1$d of %2$d', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ); ?>"
+                    data-error-label="<?php echo esc_attr__( 'The PDF preview could not be loaded.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ); ?>"></main>
+                <div id="status" role="status" aria-live="polite"><?php echo esc_html__( 'Loading PDF preview...', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ); ?></div>
                 <?php wp_print_scripts( array( 'pdf-thumbnail-viewer' ) ); ?>
             </body>
             </html>
@@ -129,7 +129,7 @@ final class PDF_Thumbnail_Inserter_Viewer {
             }
 
             if ( '' === $title ) {
-                $title = __( 'PDF Preview', 'svedgfosa-pdf-thumbnail-inserter' );
+                $title = __( 'PDF Preview', 'svedgfosa-pdf-thumbnail-inserter-featured-images' );
             }
 
             return sprintf(
@@ -150,14 +150,14 @@ final class PDF_Thumbnail_Inserter_Viewer {
             wp_enqueue_script( 'pdf-thumbnail-preview-renderer' );
 
             if ( '' === $title ) {
-                $title = __( 'PDF Preview', 'svedgfosa-pdf-thumbnail-inserter' );
+                $title = __( 'PDF Preview', 'svedgfosa-pdf-thumbnail-inserter-featured-images' );
             }
 
             return sprintf(
                 '<span class="pti-pdf-canvas-preview %4$s" data-pdf-url="%1$s" role="img" aria-label="%2$s"><canvas aria-hidden="true"></canvas><span class="pti-pdf-canvas-preview__status">%3$s</span></span>',
                 esc_url( $pdf_url ),
                 esc_attr( $title ),
-                esc_html__( 'Loading PDF preview...', 'svedgfosa-pdf-thumbnail-inserter' ),
+                esc_html__( 'Loading PDF preview...', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ),
                 esc_attr( $classes )
             );
         }
@@ -174,7 +174,7 @@ final class PDF_Thumbnail_Inserter_Viewer {
             }
             $title = sanitize_text_field( $title );
             if ( '' === $title ) {
-                $title = $this->discovery->get_file_title_from_url( $pdf_url, __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                $title = $this->discovery->get_file_title_from_url( $pdf_url, __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
             }
             return esc_url_raw( add_query_arg(
                 array(
@@ -190,8 +190,12 @@ final class PDF_Thumbnail_Inserter_Viewer {
 
         public function render_document_cover_svg( $title, $shape = 'landscape' ) {
             ob_start();
-            $this->print_document_cover_svg( $title, $shape );
-            return (string) ob_get_clean();
+            try {
+                $this->print_document_cover_svg( $title, $shape );
+                return (string) ob_get_contents();
+            } finally {
+                ob_end_clean();
+            }
         }
 
         /** Render fixed SVG markup with every dynamic value escaped in its output context. */
@@ -253,7 +257,7 @@ final class PDF_Thumbnail_Inserter_Viewer {
                 exit;
             }
             if ( '' === $title ) {
-                $title = $this->discovery->get_file_title_from_url( $pdf_url, __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                $title = $this->discovery->get_file_title_from_url( $pdf_url, __( 'PDF File', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
             }
             status_header( 200 );
             header( 'Content-Type: image/svg+xml; charset=UTF-8' );

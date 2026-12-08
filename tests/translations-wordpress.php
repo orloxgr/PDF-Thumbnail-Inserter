@@ -5,21 +5,21 @@ require rtrim( $argv[1], '/\\' ) . '/wp-load.php';
 if ( 'local' !== wp_get_environment_type() || ! DISABLE_WP_CRON ) throw new RuntimeException( 'Local site required.' );
 if ( isset( $argv[2] ) && 'worker' === $argv[2] ) {
     $assertions = array();
-    if ( 'Download PDF' !== __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter' ) ) throw new RuntimeException( 'Expected initial English locale.' );
+    if ( 'Download PDF' !== __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) ) throw new RuntimeException( 'Expected initial English locale.' );
     $assertions[] = 'Initial English catalogue state is correct';
     for ( $i = 0; $i < 2; $i++ ) {
         if ( ! switch_to_locale( 'el' ) ) throw new RuntimeException( 'Real locale switch failed.' );
-        if ( $argv[3] !== __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter' ) ) throw new RuntimeException( 'Wrong Greek translation after locale switch: ' . __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter' ) );
+        if ( $argv[3] !== __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) ) throw new RuntimeException( 'Wrong Greek translation after locale switch: ' . __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
         $assertions[] = 'Greek catalogue selection and translation are correct';
-        if ( ! restore_previous_locale() || 'Download PDF' !== __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter' ) ) throw new RuntimeException( 'Restoring English retained a stale translation.' );
+        if ( ! restore_previous_locale() || 'Download PDF' !== __( 'Download PDF', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) ) throw new RuntimeException( 'Restoring English retained a stale translation.' );
         $assertions[] = 'Restoring the locale restores English without a stale catalogue';
     }
     echo wp_json_encode( array( 'status' => 'PASS', 'assertions' => $assertions ), JSON_PRETTY_PRINT );
     exit;
 }
 require_once ABSPATH . WPINC . '/pomo/mo.php';
-$local = PDF_THUMBNAIL_INSERTER_PATH . 'languages/svedgfosa-pdf-thumbnail-inserter-el.mo';
-$global = WP_LANG_DIR . '/plugins/svedgfosa-pdf-thumbnail-inserter-el.mo';
+$local = PDF_THUMBNAIL_INSERTER_PATH . 'languages/svedgfosa-pdf-thumbnail-inserter-featured-images-el.mo';
+$global = WP_LANG_DIR . '/plugins/svedgfosa-pdf-thumbnail-inserter-featured-images-el.mo';
 $core = WP_LANG_DIR . '/el.mo';
 $paths = array( $local, $global, $core ); $directories = array(); $records = array();
 foreach ( $paths as $path ) if ( file_exists( $path ) ) throw new RuntimeException( 'Refusing to replace an existing translation: ' . basename( $path ) );

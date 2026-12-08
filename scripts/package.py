@@ -11,7 +11,7 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SLUG = "svedgfosa-pdf-thumbnail-inserter"
+SLUG = "svedgfosa-pdf-thumbnail-inserter-featured-images"
 ENTRYPOINT = "pdf-thumbnail-inserter.php"
 
 

@@ -4,7 +4,7 @@ Tags: pdf, thumbnail, media, shortcode, gutenberg
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.01.05
+Stable tag: 2.01.06
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -34,7 +34,7 @@ Features:
 
 == Installation ==
 
-1. Upload the `svedgfosa-pdf-thumbnail-inserter` folder to `/wp-content/plugins/`.
+1. Upload the `svedgfosa-pdf-thumbnail-inserter-featured-images` folder to `/wp-content/plugins/`.
 2. Activate the plugin in WordPress.
 3. Go to **Settings > PDF Thumbnail Settings** to configure defaults.
 4. Insert a PDF thumbnail using the shortcode, the block, or the Classic Editor button.

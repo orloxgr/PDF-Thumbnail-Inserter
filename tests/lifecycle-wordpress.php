@@ -11,7 +11,7 @@ if ( 'local' !== wp_get_environment_type() || ! defined( 'DISABLE_WP_CRON' ) || 
     || '127.0.0.1' !== wp_parse_url( site_url(), PHP_URL_HOST ) ) {
     throw new RuntimeException( 'An explicitly disposable loopback local site with cron disabled is required.' );
 }
-$plugin_file = ( getenv( 'PTI_TEST_PLUGIN_SLUG' ) ?: 'svedgfosa-pdf-thumbnail-inserter' ) . '/pdf-thumbnail-inserter.php';
+$plugin_file = ( getenv( 'PTI_TEST_PLUGIN_SLUG' ) ?: 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) . '/pdf-thumbnail-inserter.php';
 $option = 'pdf_thumbnail_inserter_defaults';
 $legacy_option = 'pdf_thumbnail_defaults';
 $state_path = WP_CONTENT_DIR . '/.pti-lifecycle-state.json';

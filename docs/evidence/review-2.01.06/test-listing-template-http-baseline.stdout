@@ -1,0 +1,38 @@
+{
+    "status": "PASS",
+    "plugin_version": "2.01.05",
+    "wordpress": "7.1.5",
+    "php": "8.2.30",
+    "theme": "2.0.20",
+    "assertions": [
+        "A separate disposable archive category is created",
+        "The real response logs no PDF plugin runtime diagnostics with feature 0",
+        "Actual TheGov category request returns HTTP 200 with feature 0",
+        "Actual theme template renders the synthetic post with feature 0",
+        "Actual WGL media enhancement follows the feature setting 0",
+        "Frontend theme rendering does not modify PDF metadata or bytes with feature 0",
+        "The real response logs no PDF plugin runtime diagnostics with feature 1",
+        "Actual TheGov category request returns HTTP 200 with feature 1",
+        "Actual theme template renders the synthetic post with feature 1",
+        "Actual WGL media enhancement follows the feature setting 1",
+        "Actual WGL response contains one browser-only PDF preview",
+        "The real head\/footer contain the assets required by the enhanced template",
+        "Frontend theme rendering does not modify PDF metadata or bytes with feature 1"
+    ],
+    "diagnostics": [
+        [
+            "[08-Dec-2026 02:44:06 UTC] PHP Warning:  Trying to access array offset on value of type null in <repository>\\dist\\readiness\\wp-7.1.5\\wp-content\\themes\\thegov\\templates\\header\\components\\logo.php on line 33\r",
+            "[08-Dec-2026 02:44:06 UTC] PHP Warning:  Trying to access array offset on value of type null in <repository>\\dist\\readiness\\wp-7.1.5\\wp-content\\themes\\thegov\\templates\\header\\components\\logo.php on line 33"
+        ],
+        [
+            "[08-Dec-2026 02:44:07 UTC] PHP Warning:  Trying to access array offset on value of type null in <repository>\\dist\\readiness\\wp-7.1.5\\wp-content\\themes\\thegov\\templates\\header\\components\\logo.php on line 33\r",
+            "[08-Dec-2026 02:44:07 UTC] PHP Warning:  Trying to access array offset on value of type null in <repository>\\dist\\readiness\\wp-7.1.5\\wp-content\\themes\\thegov\\templates\\header\\components\\logo.php on line 33\r",
+            "[08-Dec-2026 02:44:07 UTC] PHP Warning:  Trying to access array offset on value of type bool in <repository>\\dist\\readiness\\wp-7.1.5\\wp-content\\themes\\thegov\\core\\class\\single-post.php on line 534\r",
+            "[08-Dec-2026 02:44:07 UTC] PHP Warning:  Trying to access array offset on value of type bool in <repository>\\dist\\readiness\\wp-7.1.5\\wp-content\\themes\\thegov\\core\\class\\single-post.php on line 550\r",
+            "[08-Dec-2026 02:44:07 UTC] PHP Deprecated:  Automatic conversion of false to array is deprecated in <repository>\\dist\\readiness\\wp-7.1.5\\wp-content\\themes\\thegov\\core\\class\\single-post.php on line 550\r",
+            "[08-Dec-2026 02:44:07 UTC] PHP Warning:  Trying to access array offset on value of type bool in <repository>\\dist\\readiness\\wp-7.1.5\\wp-content\\themes\\thegov\\core\\class\\single-post.php on line 534\r",
+            "[08-Dec-2026 02:44:07 UTC] PHP Warning:  Trying to access array offset on value of type bool in <repository>\\dist\\readiness\\wp-7.1.5\\wp-content\\themes\\thegov\\core\\class\\single-post.php on line 550\r",
+            "[08-Dec-2026 02:44:07 UTC] PHP Deprecated:  Automatic conversion of false to array is deprecated in <repository>\\dist\\readiness\\wp-7.1.5\\wp-content\\themes\\thegov\\core\\class\\single-post.php on line 550"
+        ]
+    ]
+}

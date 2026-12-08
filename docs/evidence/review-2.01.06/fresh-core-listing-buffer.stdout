@@ -1,0 +1,32 @@
+{
+    "status": "PASS",
+    "wordpress": "7.1.5",
+    "php": "8.2.30",
+    "assertions": [
+        "Registering listing enhancement never opens a plugin response buffer",
+        "Modern core uses its standard template enhancement filter",
+        "Modern core does not install a competing template adapter",
+        "Real WordPress starts its own enhancement buffer",
+        "Real core buffer inserts one browser-fallback listing preview without nested-buffer fatals",
+        "Finalizing the real core buffer restores the pre-existing stack",
+        "Core opt-out is preserved and registering the scoped adapter opens no response buffer",
+        "The optional listing fallback remains available through the scoped adapter when core opts out",
+        "Legacy adapter selects a real plugin wrapper for normal",
+        "Legacy normal preserves pre-existing buffers and closes every render-local buffer",
+        "Legacy normal transforms completed output once and discards incomplete output",
+        "Legacy normal preserves exception propagation",
+        "Legacy adapter selects a real plugin wrapper for nested",
+        "Legacy nested preserves pre-existing buffers and closes every render-local buffer",
+        "Legacy nested transforms completed output once and discards incomplete output",
+        "Legacy nested preserves exception propagation",
+        "Legacy adapter selects a real plugin wrapper for exception",
+        "Legacy exception preserves pre-existing buffers and closes every render-local buffer",
+        "Legacy exception transforms completed output once and discards incomplete output",
+        "Legacy exception preserves exception propagation",
+        "An empty original template is not replaced",
+        "An unreadable template is not replaced",
+        "A real KSES hook exception closes nested card\/grid buffers without leaking partial output",
+        "A real translation hook exception closes the local SVG buffer",
+        "Disabled setting installs no response enhancement or template adapter"
+    ]
+}

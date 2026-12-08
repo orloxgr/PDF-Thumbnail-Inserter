@@ -1,5 +1,13 @@
 # Svedgfosa PDF Thumbnail Inserter & Featured Images — Changelog
 
+### 2.01.06
+
+- Match the distribution slug, text domain and catalogue paths to the slug assigned by the WordPress.org review team.
+- Remove unused core includes and load admin image/upload APIs only when their functions are needed and absent.
+- Use the core template enhancement buffer on WordPress 6.9+; retain older-core listing support with a scoped template adapter.
+- Close local card/SVG output buffers in finally blocks when rendering callbacks throw.
+- Add real WordPress regressions for buffer lifecycles, exceptions and conditional core dependencies.
+
 ### 2.01.05
 
 - Adopt the distinctive Svedgfosa name and distribution slug for the WordPress.org review.

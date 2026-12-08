@@ -1,0 +1,2 @@
+FILE: includes/class-listing-filters.php
+[{"line":247,"column":0,"type":"ERROR","code":"wp_function_not_compatible_with_requires_wp","message":"Function \"wp_should_output_buffer_template_for_enhancement()\" requires WordPress 6.9.0, but your plugin minimum supported version is WordPress 6.0.0.","docs":"https:\/\/developer.wordpress.org\/reference\/"}]

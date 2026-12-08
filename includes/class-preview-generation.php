@@ -36,12 +36,12 @@ final class PDF_Thumbnail_Inserter_PreviewGeneration {
         public function maybe_generate_core_pdf_preview( $attachment_id, $force = false ) {
             $attachment_id = absint( $attachment_id );
             if ( ! $attachment_id || 'application/pdf' !== get_post_mime_type( $attachment_id ) ) {
-                return new WP_Error( 'invalid_pdf', __( 'Attachment is not a valid PDF.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'invalid_pdf', __( 'Attachment is not a valid PDF.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
             }
 
             $generation_status = $this->admin->get_pdf_preview_generation_status();
             if ( empty( $generation_status['available'] ) ) {
-                $message = ! empty( $generation_status['reason'] ) ? (string) $generation_status['reason'] : __( 'PDF preview generation is unavailable on this server.', 'svedgfosa-pdf-thumbnail-inserter' );
+                $message = ! empty( $generation_status['reason'] ) ? (string) $generation_status['reason'] : __( 'PDF preview generation is unavailable on this server.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' );
                 update_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ERROR, $message );
                 return new WP_Error( 'generation_unavailable', $message );
             }
@@ -57,11 +57,13 @@ final class PDF_Thumbnail_Inserter_PreviewGeneration {
 
             $file_path = get_attached_file( $attachment_id, true );
             if ( ! $file_path || ! file_exists( $file_path ) ) {
-                update_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ERROR, __( 'Original PDF file could not be found.', 'svedgfosa-pdf-thumbnail-inserter' ) );
-                return new WP_Error( 'missing_file', __( 'Original PDF file could not be found.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                update_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ERROR, __( 'Original PDF file could not be found.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
+                return new WP_Error( 'missing_file', __( 'Original PDF file could not be found.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
             }
 
-            require_once ABSPATH . 'wp-admin/includes/image.php';
+            if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
+                require_once ABSPATH . 'wp-admin/includes/image.php';
+            }
 
             $literal_prefix = strtr( dirname( $file_path ) . '/' . pathinfo( $file_path, PATHINFO_FILENAME ), array( '[' => '[[]', ']' => '[]]', '?' => '[?]', '*' => '[*]' ) );
             $existing_files = glob( $literal_prefix . '-pdf*.*' );
@@ -94,7 +96,7 @@ final class PDF_Thumbnail_Inserter_PreviewGeneration {
                         && isset( $stored['sizes'] ) && $stored['sizes'] === $metadata['sizes']
                         && '' !== $this->previews->get_wordpress_pdf_preview_url( $attachment_id, 'full' );
                     if ( $this->admin->metadata_has_pdf_preview( $metadata ) && ! $published ) {
-                        $failure = __( 'Could not save WordPress PDF preview metadata.', 'svedgfosa-pdf-thumbnail-inserter' );
+                        $failure = __( 'Could not save WordPress PDF preview metadata.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' );
                     }
                 }
             } catch ( \Throwable $error ) {
@@ -111,12 +113,12 @@ final class PDF_Thumbnail_Inserter_PreviewGeneration {
                             if ( false === $existing_meta ) delete_post_meta( $attachment_id, '_wp_attachment_metadata' );
                             else update_post_meta( $attachment_id, '_wp_attachment_metadata', $existing_meta );
                         } catch ( \Throwable $rollback_error ) {
-                            $failure = __( 'Could not restore the previous PDF preview metadata.', 'svedgfosa-pdf-thumbnail-inserter' );
+                            $failure = __( 'Could not restore the previous PDF preview metadata.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' );
                         }
                     }
                     wp_cache_delete( $attachment_id, 'post_meta' );
                     $retained_meta = wp_get_attachment_metadata( $attachment_id, true );
-                    if ( $retained_meta !== $existing_meta ) $failure = __( 'Could not restore the previous PDF preview metadata.', 'svedgfosa-pdf-thumbnail-inserter' );
+                    if ( $retained_meta !== $existing_meta ) $failure = __( 'Could not restore the previous PDF preview metadata.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' );
                     $referenced_files = $this->get_core_preview_files( $file_path, $retained_meta );
                     foreach ( array_diff( $generated_files, $existing_files, $referenced_files ) as $generated_file ) wp_delete_file( $generated_file );
                 }
@@ -132,12 +134,11 @@ final class PDF_Thumbnail_Inserter_PreviewGeneration {
                 return new WP_Error( 'core_preview_metadata_failed', $failure );
             }
 
-            require_once ABSPATH . 'wp-includes/media.php';
             $editor = wp_get_image_editor( $file_path );
             $message = is_wp_error( $editor )
                 /* translators: %s: WordPress image editor error message. */
-                ? sprintf( __( 'WordPress could not generate a PDF preview: %s', 'svedgfosa-pdf-thumbnail-inserter' ), $editor->get_error_message() )
-                : __( 'WordPress did not generate preview metadata for this PDF.', 'svedgfosa-pdf-thumbnail-inserter' );
+                ? sprintf( __( 'WordPress could not generate a PDF preview: %s', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ), $editor->get_error_message() )
+                : __( 'WordPress did not generate preview metadata for this PDF.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' );
 
             update_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ERROR, $message );
 
@@ -167,7 +168,7 @@ final class PDF_Thumbnail_Inserter_PreviewGeneration {
         public function ensure_pdf_preview( $attachment_id, $allow_retry = false ) {
             $attachment_id = absint( $attachment_id );
             if ( ! $attachment_id || 'application/pdf' !== get_post_mime_type( $attachment_id ) ) {
-                return new WP_Error( 'invalid_pdf', __( 'Attachment is not a valid PDF.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                return new WP_Error( 'invalid_pdf', __( 'Attachment is not a valid PDF.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
             }
 
             $file_data = $this->file_resolver->get_valid_local_pdf_attachment_file( $attachment_id );
@@ -208,12 +209,12 @@ final class PDF_Thumbnail_Inserter_PreviewGeneration {
 
             $file_path = get_attached_file( $attachment_id, true );
             if ( ! $file_path || ! file_exists( $file_path ) ) {
-                update_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ERROR, __( 'Original PDF file could not be found.', 'svedgfosa-pdf-thumbnail-inserter' ) );
-                return new WP_Error( 'missing_file', __( 'Original PDF file could not be found.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                update_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ERROR, __( 'Original PDF file could not be found.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
+                return new WP_Error( 'missing_file', __( 'Original PDF file could not be found.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
             }
 
             if ( ! class_exists( 'Imagick' ) ) {
-                $message = is_wp_error( $core_result ) ? $core_result->get_error_message() : __( 'Imagick is not available on this server.', 'svedgfosa-pdf-thumbnail-inserter' );
+                $message = is_wp_error( $core_result ) ? $core_result->get_error_message() : __( 'Imagick is not available on this server.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' );
                 update_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ERROR, $message );
                 return new WP_Error( 'imagick_missing', $message );
             }
@@ -258,8 +259,8 @@ final class PDF_Thumbnail_Inserter_PreviewGeneration {
             }
 
             if ( ! file_exists( $preview_path ) ) {
-                update_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ERROR, __( 'Preview image could not be written to disk.', 'svedgfosa-pdf-thumbnail-inserter' ) );
-                return new WP_Error( 'preview_missing', __( 'Preview image could not be written to disk.', 'svedgfosa-pdf-thumbnail-inserter' ) );
+                update_post_meta( $attachment_id, PDF_Thumbnail_Inserter::META_PREVIEW_ERROR, __( 'Preview image could not be written to disk.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
+                return new WP_Error( 'preview_missing', __( 'Preview image could not be written to disk.', 'svedgfosa-pdf-thumbnail-inserter-featured-images' ) );
             }
 
             $result = $this->preview_storage->create_pdf_preview_attachment( $attachment_id, $preview_path, 'image/jpeg', get_the_title( $attachment_id ) );
